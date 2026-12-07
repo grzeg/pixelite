@@ -54,9 +54,9 @@
 }
 
 :root {
-  /* Marka Pixelite — z plików logo. #ff7600 to prawdziwy kolor marki (grafika,
-     duże akcenty); na tekst/przyciski na jasnym tle nie ma wystarczającego
-     kontrastu (WCAG AA), więc --primary używa przyciemnionego --brand-orange-strong. */
+  /* Pixelite brand — from the logo files. #ff7600 is the true brand color (graphics,
+     large accents); as text/buttons on a light background it lacks sufficient
+     contrast (WCAG AA), so --primary uses the darkened --brand-orange-strong. */
   --brand-orange: #ff7600;
   --brand-orange-strong: #b85500;
   --brand-cream: #fef2e4;
@@ -103,7 +103,7 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  /* Na ciemnym tle prawdziwy --brand-orange ma kontrast ~7.8:1 — nie trzeba go przyciemniać. */
+  /* On a dark background the true --brand-orange has ~7.8:1 contrast — no need to darken it. */
   --primary: var(--brand-orange);
   --primary-foreground: oklch(0.145 0 0);
   --secondary: oklch(0.269 0 0);

@@ -14,17 +14,17 @@ const SPEED = 0.45;
 
 type ParticleFieldProps = {
   className?: string;
-  /** Liczba cząstek. */
+  /** Number of particles. */
   count?: number;
-  /** Kolor kropek (dowolny format akceptowany przez canvas, np. "rgba(255,255,255,0.8)"). */
+  /** Dot color (any format canvas accepts, e.g. "rgba(255,255,255,0.8)"). */
   particleColor?: string;
-  /** Kolor łączących linii — bez alpha, alpha liczona per-linia wg dystansu. */
+  /** Connecting line color — without alpha, alpha is computed per line from distance. */
   lineColorRgb?: string;
-  /** Promień kropki w px. */
+  /** Dot radius in px. */
   particleRadius?: number;
 };
 
-// Wolna sieć cząstek w tle — wyłączana przy prefers-reduced-motion (dostępność > efekt).
+// Slow particle network in the background — disabled under prefers-reduced-motion (accessibility > effect).
 export function ParticleField({
   className,
   count = 46,
@@ -109,8 +109,8 @@ export function ParticleField({
     resize();
     seed();
 
-    // Jedna statyczna klatka przy prefers-reduced-motion: step() planuje kolejną
-    // klatkę przez requestAnimationFrame, więc od razu ją odwołujemy.
+    // A single static frame under prefers-reduced-motion: step() schedules the next
+    // frame via requestAnimationFrame, so we cancel it right away.
     step();
     if (prefersReducedMotion) {
       cancelAnimationFrame(frameId);

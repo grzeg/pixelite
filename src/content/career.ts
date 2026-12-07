@@ -36,7 +36,7 @@ const ecosystem: EcosystemItem[] = [
   { label: "Claude Code", icon: "claude" },
 ];
 
-// Źródło prawdy: CV (public/cv/*.pdf). Każda zmiana w CV = zmiana tutaj. Chronologicznie od najnowszej.
+// Source of truth: the CV (public/cv/*.pdf). Every CV change = a change here. Newest first.
 const career: Record<Locale, CareerEntry[]> = {
   pl: [
     {
