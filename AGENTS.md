@@ -2,7 +2,7 @@
 
 Working rules for the AI agent designing and implementing the Pixelite website.
 
-Marketing/content brief (in Polish): [docs/brand-brief.md](docs/brand-brief.md) — read it before any decision about content, IA, or tone.
+Marketing/content brief: [docs/brand-brief.md](docs/brand-brief.md) — read it before any decision about content, IA, or tone.
 
 ## Stack (settled, do not change without asking)
 
@@ -15,7 +15,7 @@ Marketing/content brief (in Polish): [docs/brand-brief.md](docs/brand-brief.md) 
 
 ## Colors and logo
 
-The actual brand palette (do not invent other colors) and the asset list: [docs/brand-brief.md](docs/brand-brief.md#kolorystyka). CSS tokens are in [src/app/globals.css](src/app/globals.css) (`--brand-orange`, `--brand-orange-strong`, `--brand-cream`, `--brand-charcoal`). `--brand-orange` (#FF7600) does not have sufficient WCAG AA contrast as text or button background on a light background — use `--brand-orange-strong` (#B85500) for that, which is what `--primary` maps to. Do not use pure `--brand-orange` for text or small interactive elements on a light background.
+The actual brand palette (do not invent other colors) and the asset list: [docs/brand-brief.md](docs/brand-brief.md#colors). CSS tokens are in [src/app/globals.css](src/app/globals.css) (`--brand-orange`, `--brand-orange-strong`, `--brand-cream`, `--brand-charcoal`). `--brand-orange` (#FF7600) does not have sufficient WCAG AA contrast as text or button background on a light background — use `--brand-orange-strong` (#B85500) for that, which is what `--primary` maps to. Do not use pure `--brand-orange` for text or small interactive elements on a light background.
 
 ## i18n (PL/EN)
 
@@ -76,7 +76,7 @@ E2e (black box, real build+start): [playwright.config.ts](playwright.config.ts),
 
 ## Portfolio content
 
-- Every entry follows the template in [docs/brand-brief.md](docs/brand-brief.md#szablon-wpisu-portfolio): Title → Context → Business problem → Contribution → Outcome → Tech tags → (optional) case study.
+- Every entry follows the template in [docs/brand-brief.md](docs/brand-brief.md#portfolio-entry-template): Title → Context → Business problem → Contribution → Outcome → Tech tags → (optional) case study.
 - Company names: Xebia and PGS Software may be named directly. Anonymize all other client projects (industry/company type instead of name).
 - Descriptions always start with the business problem, not the tech stack.
 - Do not invent outcome metrics/numbers — if the user does not provide them, keep the field qualitative or mark it as a TODO for the user to fill in.
