@@ -7,8 +7,8 @@ export function ogLocaleFor(locale: Locale) {
   return locale === "pl" ? "pl_PL" : "en_US";
 }
 
-// Buduje hreflang alternates (w tym x-default) dla danej ścieżki bez prefiksu
-// locale, np. path="/portfolio" -> { pl: "/pl/portfolio", en: "/en/portfolio", "x-default": "/pl/portfolio" }.
+// Builds hreflang alternates (including x-default) for a path without the locale
+// prefix, e.g. path="/portfolio" -> { pl: "/pl/portfolio", en: "/en/portfolio", "x-default": "/pl/portfolio" }.
 export function localeAlternates(path: string) {
   const languages: Record<string, string> = {};
   for (const locale of locales) {
@@ -22,7 +22,7 @@ export function canonicalPath(locale: Locale, path: string) {
   return `/${locale}${path}`;
 }
 
-// Wspólny kształt metadanych podstrony: canonical + hreflang + Open Graph + Twitter Card.
+// Shared shape of subpage metadata: canonical + hreflang + Open Graph + Twitter Card.
 export function pageMetadata({
   locale,
   path,

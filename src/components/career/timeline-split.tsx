@@ -29,9 +29,9 @@ function EcosystemIcon({ icon, className }: { icon: EcosystemItem["icon"]; class
   }
 }
 
-// Wariant 3: dwukolumnowy split — obecna rola szczegółowo po lewej,
-// reszta kariery skondensowana w kompaktowym słupku po prawej, a wykształcenie/
-// języki/certyfikaty/środowisko pracy w zwartym pasku na dole.
+// Variant 3: two-column split — the current role in detail on the left,
+// the rest of the career condensed into a compact column on the right, and education/
+// languages/certifications/work environment in a tight strip at the bottom.
 export function TimelineSplit({
   entries,
   education,

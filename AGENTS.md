@@ -1,101 +1,101 @@
 # AGENTS.md — Pixelite website
 
-Zasady pracy agenta AI projektującego i implementującego stronę Pixelite.
+Working rules for the AI agent designing and implementing the Pixelite website.
 
-Brief marketingowy/treściowy: [docs/brand-brief.md](docs/brand-brief.md) — czytaj przed każdą decyzją dot. treści, IA, tonu.
+Marketing/content brief (in Polish): [docs/brand-brief.md](docs/brand-brief.md) — read it before any decision about content, IA, or tone.
 
-## Stack (ustalony, nie zmieniać bez pytania)
+## Stack (settled, do not change without asking)
 
 - Next.js (App Router) + TypeScript (strict)
 - Tailwind CSS
-- shadcn/ui — komponenty bazowe, nie budować własnego design systemu od zera
-- Sanity (headless CMS) — treść bloga (`/studio`, `src/sanity/`). Sanity MCP podłączony w [.mcp.json](.mcp.json) — agent może odpytywać schema/dataset przez GROQ bez kopiowania kodu do kontekstu (autoryzacja OAuth per-user, nie sekret w repo).
-- Storybook — dokumentacja i testy (vitest + play functions) komponentów UI
+- shadcn/ui — base components, do not build a custom design system from scratch
+- Sanity (headless CMS) — blog content (`/studio`, `src/sanity/`). Sanity MCP is connected in [.mcp.json](.mcp.json) — the agent can query the schema/dataset via GROQ without copying code into context (per-user OAuth authorization, no secret in the repo).
+- Storybook — documentation and tests (vitest + play functions) for UI components
 - Deploy: Vercel
 
-## Kolorystyka i logo
+## Colors and logo
 
-Realna paleta marki (nie wymyślać innych kolorów) i lista assetów: [docs/brand-brief.md](docs/brand-brief.md#kolorystyka). Tokeny CSS w [src/app/globals.css](src/app/globals.css) (`--brand-orange`, `--brand-orange-strong`, `--brand-cream`, `--brand-charcoal`). `--brand-orange` (#FF7600) nie ma wystarczającego kontrastu WCAG AA jako tekst/tło przycisku na jasnym tle — do tego służy `--brand-orange-strong` (#B85500), do czego mapuje się `--primary`. Nie używaj czystego `--brand-orange` na tekst/małe elementy interaktywne na jasnym tle.
+The actual brand palette (do not invent other colors) and the asset list: [docs/brand-brief.md](docs/brand-brief.md#kolorystyka). CSS tokens are in [src/app/globals.css](src/app/globals.css) (`--brand-orange`, `--brand-orange-strong`, `--brand-cream`, `--brand-charcoal`). `--brand-orange` (#FF7600) does not have sufficient WCAG AA contrast as text or button background on a light background — use `--brand-orange-strong` (#B85500) for that, which is what `--primary` maps to. Do not use pure `--brand-orange` for text or small interactive elements on a light background.
 
 ## i18n (PL/EN)
 
-Strona jest dwujęzyczna, routing `/pl/...` i `/en/...` (`src/app/[locale]/`, `src/middleware.ts`). Zasady:
+The site is bilingual, with `/pl/...` and `/en/...` routing (`src/app/[locale]/`, `src/middleware.ts`). Rules:
 
-- Każdy nowy string UI-owy idzie do [src/i18n/dictionaries.ts](src/i18n/dictionaries.ts) (oba języki naraz, nie tylko PL) — nigdy nie hardkoduj tekstu bezpośrednio w JSX stron pod `[locale]`.
-- Każdy wewnętrzny link musi być prefiksowany locale: `` `/${locale}/portfolio` ``, nie `"/portfolio"`.
-- Nowe strony pod `[locale]` odczytują `params.locale`, walidują przez `isLocale()` (`notFound()` jeśli nie), i pobierają `getDictionary(locale)`.
-- `/studio` (Sanity) jest celowo POZA `[locale]` — to narzędzie admina, nie treść użytkownika, nie tłumacz go.
-- `middleware.ts` musi być w `src/`, nie w roocie repo (bo projekt używa katalogu `src/`) — inaczej Next.js go cicho ignoruje.
-- Treść portfolio jest per-locale w [src/content/portfolio.ts](src/content/portfolio.ts) (`Record<Locale, PortfolioEntry[]>`) — każdy nowy wpis dodaj w obu językach.
+- Every new UI string goes into [src/i18n/dictionaries.ts](src/i18n/dictionaries.ts) (both languages at once, not just PL) — never hardcode text directly in the JSX of pages under `[locale]`.
+- Every internal link must be locale-prefixed: `` `/${locale}/portfolio` ``, not `"/portfolio"`.
+- New pages under `[locale]` read `params.locale`, validate it with `isLocale()` (`notFound()` if invalid), and fetch `getDictionary(locale)`.
+- `/studio` (Sanity) is deliberately OUTSIDE `[locale]` — it is an admin tool, not user-facing content, do not translate it.
+- `middleware.ts` must be in `src/`, not in the repo root (because the project uses a `src/` directory) — otherwise Next.js silently ignores it.
+- Portfolio content is per-locale in [src/content/career.ts](src/content/career.ts) (`Record<Locale, CareerEntry[]>`) — add every new entry in both languages.
 
-## Storybook i testy
+## Storybook and tests
 
-Dla każdego nowego reużywalnego komponentu UI (`src/components/ui/*`, współdzielone komponenty jak `SiteHeader`) dodaj kolokowany `*.stories.tsx` — bez wyjątków, nawet dla "prostych" komponentów (np. banera). To wymóg, nie sugestia: jeśli go pominiesz, nikt inny tego nie złapie automatycznie. Wzorzec i zasady (tagi `ai-generated`/`needs-work`, dokładnie jeden `CssCheck` na projekt, kiedy pisać `play`) zgodnie z tym, co ustawił `npx storybook skills setup` — sprawdź istniejące pliki w `src/components/**/*.stories.tsx` jako wzór.
+For every new reusable UI component (`src/components/ui/*`, shared components such as `SiteHeader`), add a colocated `*.stories.tsx` — no exceptions, even for "simple" components (e.g. a banner). This is a requirement, not a suggestion: if you skip it, nothing else will catch it automatically. Follow the pattern and rules set up by `npx storybook skills setup` (`ai-generated`/`needs-work` tags, exactly one `CssCheck` per project, when to write `play`) — check the existing `src/components/**/*.stories.tsx` files as examples.
 
-Dla czystej logiki bez UI (helpery w `src/lib/`, `src/i18n/`, reguły w middleware) dodaj kolokowany `*.test.ts` — osobny projekt `unit` w [vitest.config.ts](vitest.config.ts) (node, bez przeglądarki), wzór w [src/i18n/config.test.ts](src/i18n/config.test.ts).
+For pure logic without UI (helpers in `src/lib/`, `src/i18n/`, rules in middleware), add a colocated `*.test.ts` — a separate `unit` project in [vitest.config.ts](vitest.config.ts) (node, no browser), see [src/i18n/config.test.ts](src/i18n/config.test.ts) for the pattern.
 
-Przed uznaniem zadania za skończone zawsze uruchom `pnpm test` (odpala oba projekty: `storybook` + `unit`).
+Always run `pnpm test` before considering a task done (it runs both projects: `storybook` + `unit`).
 
-E2e (czarna skrzynka, prawdziwy build+start): [playwright.config.ts](playwright.config.ts), specy w `e2e/*.spec.ts`, uruchamiane `pnpm test:e2e`. Osobna warstwa od Storybook/unit — dopisuj tu tylko sanity-check ścieżek krytycznych (np. routing, główna nawigacja), nie duplikuj tego, co pokrywa Storybook play function.
+E2e (black box, real build+start): [playwright.config.ts](playwright.config.ts), specs in `e2e/*.spec.ts`, run with `pnpm test:e2e`. A separate layer from Storybook/unit — only add sanity checks for critical paths here (e.g. routing, main navigation), do not duplicate what a Storybook play function already covers.
 
-## Formatowanie i commity
+## Formatting and commits
 
-- Prettier ([.prettierrc.json](.prettierrc.json)) jest źródłem prawdy dla stylu — `pnpm format` przed commitem, `pnpm format:check` gate'uje CI. ESLint ma `eslint-config-prettier` na końcu configu, więc nie duplikuje reguł stylistycznych.
-- Husky (`.husky/commit-msg`) + commitlint ([commitlint.config.mjs](commitlint.config.mjs)) odrzucają commit, jeśli nie jest Conventional Commit — to jest teraz wymuszone, nie tylko konwencja w dokumentacji.
+- Prettier ([.prettierrc.json](.prettierrc.json)) is the source of truth for style — run `pnpm format` before committing, `pnpm format:check` gates CI. ESLint has `eslint-config-prettier` at the end of its config, so it does not duplicate stylistic rules.
+- Husky (`.husky/commit-msg`) + commitlint ([commitlint.config.mjs](commitlint.config.mjs)) reject any commit that is not a Conventional Commit — this is enforced, not just a documented convention.
 
-## Deploy i CI
+## Deploy and CI
 
-- Deploy: Vercel, auto-build z każdego push/PR. `next build` sam gate'uje lint (`eslint-config-next`) i typy (`tsc`) — build failuje jeśli któreś nie przejdzie, nic dodatkowego nie trzeba w repo konfigurować pod to.
-- Vercel NIE odpala `vitest` (ani Storybook, ani unit testów) — to robi [.github/workflows/ci.yml](.github/workflows/ci.yml) jako wymagany check na PR (`pnpm format:check`, `pnpm lint`, `tsc --noEmit`, `pnpm test`, `pnpm test:e2e`). Traktuj czerwony CI tak samo jak czerwony build na Vercelu — nie mergować.
-- Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) otwiera PR-y na aktualizacje zależności (npm + github-actions) raz w tygodniu — to nadal wymaga review usera, nie mergować automatycznie.
-- Zmienne środowiskowe (`NEXT_PUBLIC_SANITY_*`, `NEXT_PUBLIC_GA_ID`) ustawia się w dashboardzie Vercela (per environment: Production/Preview), nie w repo — `.env.local.example` to tylko wzór dla lokalnego dev.
+- Deploy: Vercel, auto-build on every push/PR. `next build` itself gates lint (`eslint-config-next`) and types (`tsc`) — the build fails if either does not pass, nothing extra needs to be configured in the repo for this.
+- Vercel does NOT run `vitest` (neither Storybook nor unit tests) — [.github/workflows/ci.yml](.github/workflows/ci.yml) does that as a required PR check (`pnpm format:check`, `pnpm lint`, `tsc --noEmit`, `pnpm test`, `pnpm test:e2e`). Treat a red CI the same as a red Vercel build — do not merge.
+- Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) opens dependency update PRs (npm + github-actions) once a week — these still require the user's review, do not merge automatically.
+- Environment variables (`NEXT_PUBLIC_SANITY_*`, `NEXT_PUBLIC_GA_ID`) are set in the Vercel dashboard (per environment: Production/Preview), not in the repo — `.env.local.example` is only a template for local dev.
 
-## Model routing (agent AI)
+## Model routing (AI agent)
 
-- Boilerplate, `*.stories.tsx`, `*.test.ts`, mechaniczne rename/refaktor — tani/szybki model wystarcza.
-- Decyzje architektoniczne, i18n routing, integracja z Sanity/CMS, cokolwiek dotykające `middleware.ts` lub struktury `[locale]` — mocniejszy model, tu błąd kosztuje więcej niż oszczędność.
+- Boilerplate, `*.stories.tsx`, `*.test.ts`, mechanical renames/refactors — a cheap/fast model is enough.
+- Architectural decisions, i18n routing, Sanity/CMS integration, anything touching `middleware.ts` or the `[locale]` structure — use a stronger model, a mistake here costs more than the savings.
 
-## Styl komunikacji agenta
+## Agent communication style
 
-- W czacie: zwięźle, bez lania wody, bez grzecznościowych zwrotów — meritum, nie fluff. Nie dotyczy kodu, commitów i opisów PR — te zawsze pełnym, poprawnym językiem.
-- Nie skracaj kosztem treści technicznej — liczby, nazwy plików, konkretne komendy zawsze zostają.
+- In chat: concise, no padding, no pleasantries — substance, not fluff. This does not apply to code, commits, or PR descriptions — those are always written in full, correct language.
+- Do not cut technical content for brevity — numbers, file names, and specific commands always stay.
 
 ## Commit messages
 
-- Konwencja: [Conventional Commits](https://www.conventionalcommits.org/) — prefiks `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`, `ci:`. Subject po angielsku, tryb rozkazujący, bez kropki na końcu.
-- Body tylko gdy "why" nieoczywiste z samego diffu (nie opisuj "co" — to widać w kodzie).
-- Skill `/caveman-commit` generuje message w tym samym formacie (Conventional Commits, ultra-skompresowany) — użyj go swobodnie, nie zastępuje tej konwencji, tylko ją realizuje szybciej.
+- Convention: [Conventional Commits](https://www.conventionalcommits.org/) — `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`, `ci:` prefixes. Subject in English, imperative mood, no trailing period.
+- Add a body only when the "why" is not obvious from the diff (do not describe the "what" — it is visible in the code).
+- The `/caveman-commit` skill generates messages in the same format (Conventional Commits, ultra-compressed) — use it freely, it does not replace this convention, it just applies it faster.
 
-## Priorytety projektowe
+## Design priorities
 
-1. Strona główna = router do 3 ścieżek (Portfolio, Blog, Kontakt/sociale), nie CV. Krótka, szybka, minimalistyczna.
-2. Portfolio to najważniejsza ścieżka — traktuj ją priorytetowo względem bloga i innych podstron.
-3. LinkedIn link zawsze widoczny (header/footer) na każdej podstronie.
-4. Zdjęcie autora: tylko na podstronie portfolio, nigdy na stronie głównej.
-5. Ton: spokojny, inżynierski, konkretny. Unikaj marketingowego/hype języka, buzzwordów, superlatywów bez pokrycia.
+1. The home page is a router to 3 paths (Portfolio, Blog, Contact/socials), not a CV. Short, fast, minimalist.
+2. Portfolio is the most important path — prioritize it over the blog and other subpages.
+3. The LinkedIn link is always visible (header/footer) on every subpage.
+4. Author photo: only on the portfolio page, never on the home page.
+5. Tone: calm, engineering-minded, concrete. Avoid marketing/hype language, buzzwords, and unsupported superlatives.
 
-## Treść portfolio
+## Portfolio content
 
-- Każdy wpis wg szablonu w [docs/brand-brief.md](docs/brand-brief.md#szablon-wpisu-portfolio): Tytuł → Kontekst → Problem biznesowy → Wkład → Efekt → Tagi tech → (opcjonalnie) case study.
-- Nazwy firm: Xebia i PGS Software można podać wprost. Wszystkie inne projekty klientów — anonimizuj (branża/typ firmy zamiast nazwy).
-- Opis zawsze zaczyna od problemu biznesowego, nie od stacku technologicznego.
-- Nie wymyślaj metryk/liczb efektów — jeśli user ich nie poda, zostaw pole jakościowe albo oznacz jako TODO do uzupełnienia przez usera.
+- Every entry follows the template in [docs/brand-brief.md](docs/brand-brief.md#szablon-wpisu-portfolio): Title → Context → Business problem → Contribution → Outcome → Tech tags → (optional) case study.
+- Company names: Xebia and PGS Software may be named directly. Anonymize all other client projects (industry/company type instead of name).
+- Descriptions always start with the business problem, not the tech stack.
+- Do not invent outcome metrics/numbers — if the user does not provide them, keep the field qualitative or mark it as a TODO for the user to fill in.
 
-## Konwencje kodu
+## Code conventions
 
-- Komponenty serwerowe domyślnie (App Router); `"use client"` tylko gdy potrzebna interaktywność.
-- Treść portfolio/bloga jako dane (MDX lub JSON/TS w repo) — nie hardkoduj treści w JSX komponentów strony.
-- Brak nowych zależności poza ustalonym stackiem bez zapytania usera.
-- Dostępność: kontrast, semantyczny HTML, focus states — must-have, nie nice-to-have (strona ma budować wiarygodność wobec rekruterów, w tym technicznych).
-- Nie dodawaj treści placeholder typu "Lorem ipsum" w commitowanym kodzie — użyj wyraźnie oznaczonych TODO albo zapytaj usera o realną treść.
+- Server components by default (App Router); `"use client"` only when interactivity is needed.
+- Portfolio/blog content as data (MDX or JSON/TS in the repo) — do not hardcode content in page component JSX.
+- No new dependencies beyond the settled stack without asking the user.
+- Accessibility: contrast, semantic HTML, focus states — must-have, not nice-to-have (the site is meant to build credibility with recruiters, including technical ones).
+- Do not add placeholder content such as "Lorem ipsum" to committed code — use clearly marked TODOs or ask the user for real content.
 
-## Zakres i granice
+## Scope and boundaries
 
-- Nie publikuj (deploy, push do zdalnego repo) bez wyraźnej zgody usera na dany krok.
-- Nie zmieniaj ustalonego stacku, IA (3 ścieżki z głównej) ani zasad anonimizacji klientów bez pytania — to decyzje usera, nie agenta.
-- Przy niejasności co do treści (dane liczbowe, nazwy klientów, zdjęcia) — pytaj usera, nie zgaduj.
+- Do not publish (deploy, push to the remote repo) without the user's explicit approval for that step.
+- Do not change the settled stack, the IA (3 paths from the home page), or the client anonymization rules without asking — these are the user's decisions, not the agent's.
+- When content is unclear (figures, client names, photos) — ask the user, do not guess.
 
-Kiedy decydować samemu, a kiedy pytać:
+When to decide on your own and when to ask:
 
-- **Decyduj sam, bez pytania**: treść commit message, nazwy branchy, drobne konwencje kodu (formatowanie, nazwy zmiennych/plików) w ramach ustalonego stacku.
-- **Pytaj, gdy jest więcej niż jedno rozsądne podejście**: wybór konkretnego wzorca/hooka/podejścia w ramach ustalonego stacku (np. który komponent shadcn, jak rozbić plik na moduły) — jeśli nie ma jednego oczywistego rozwiązania, zatrzymaj się i zapytaj zamiast zgadywać.
+- **Decide on your own, without asking**: commit message wording, branch names, minor code conventions (formatting, variable/file names) within the settled stack.
+- **Ask when there is more than one reasonable approach**: choosing a specific pattern/hook/approach within the settled stack (e.g. which shadcn component, how to split a file into modules) — if there is no single obvious solution, stop and ask instead of guessing.
