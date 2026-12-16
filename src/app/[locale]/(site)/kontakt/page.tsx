@@ -64,9 +64,6 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
         >
           GitHub
         </a>
-        <a href={cvHref[locale]} download className={cn(buttonVariants({ variant: "outline" }))}>
-          {dict.kontakt.cvButton}
-        </a>
       </div>
 
       <div className="flex flex-col gap-1.5 text-sm text-muted-foreground">

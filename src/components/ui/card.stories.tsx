@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Odwzorowuje realny wpis portfolio (src/app/(site)/portfolio/page.tsx).
+// Mirrors a real portfolio entry (src/app/[locale]/(site)/portfolio/page.tsx).
 export const PortfolioEntry: Story = {
   render: () => (
     <Card className="max-w-md">

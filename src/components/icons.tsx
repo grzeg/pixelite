@@ -1,7 +1,7 @@
 import type { SVGProps } from "react";
 
-// lucide-react celowo nie zawiera logotypów marek (GitHub/LinkedIn) — stąd te
-// dwie ikony wpisane ręcznie, zamiast dokładać zależność (np. react-icons) po jeden glif.
+// lucide-react deliberately ships no brand logos (GitHub/LinkedIn) — hence these two
+// hand-written icons instead of adding a dependency (e.g. react-icons) for a single glyph.
 export function GithubIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 16 16" fill="currentColor" {...props}>
