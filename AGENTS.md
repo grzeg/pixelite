@@ -47,7 +47,7 @@ E2e (black box, real build+start): [playwright.config.ts](playwright.config.ts),
 
 - Deploy: Vercel, auto-build on every push/PR. `next build` itself gates lint (`eslint-config-next`) and types (`tsc`) — the build fails if either does not pass, nothing extra needs to be configured in the repo for this.
 - Vercel does NOT run `vitest` (neither Storybook nor unit tests) — [.github/workflows/ci.yml](.github/workflows/ci.yml) does that as a required PR check (`pnpm format:check`, `pnpm lint`, `tsc --noEmit`, `pnpm test`, `pnpm test:e2e`). Treat a red CI the same as a red Vercel build — do not merge.
-- Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) opens dependency update PRs (npm + github-actions) once a week — these still require the user's review, do not merge automatically.
+- Dependabot ([.github/dependabot.yml](.github/dependabot.yml)) opens dependency update PRs (npm + github-actions) once a week (Monday). Minor and patch updates are grouped into one PR per ecosystem; every major update gets its own PR — read the changelog before merging it. Merge only when the required checks are green, never automatically; the user reviews every PR. GitHub Actions in workflows are pinned by commit SHA with the version in a comment (`uses: owner/action@<sha> # vX.Y.Z`) — Dependabot keeps both in sync.
 - Environment variables (`NEXT_PUBLIC_SANITY_*`, `NEXT_PUBLIC_GA_ID`) are set in the Vercel dashboard (per environment: Production/Preview), not in the repo — `.env.local.example` is only a template for local dev.
 
 ## Model routing (AI agent)
