@@ -12,6 +12,8 @@ export type Dictionary = {
     languagesLabel: string;
     certificationsLabel: string;
     ecosystemLabel: string;
+    initiativesLabel: string;
+    personalProjectsLabel: string;
   };
   blog: {
     title: string;
@@ -56,6 +58,8 @@ const pl: Dictionary = {
     languagesLabel: "Języki obce",
     certificationsLabel: "Certyfikaty",
     ecosystemLabel: "Środowisko pracy",
+    initiativesLabel: "Inicjatywy wewnętrzne",
+    personalProjectsLabel: "Projekty własne",
   },
   blog: {
     title: "Blog",
@@ -78,7 +82,7 @@ const pl: Dictionary = {
       "Grzegorz Martowski — Senior Frontend Developer (React, Next.js, TypeScript). Ponad 14 lat doświadczenia: e-commerce, SEO/CRO, płatności.",
     portfolioTitle: "Portfolio",
     portfolioDescription:
-      "Przebieg kariery Grzegorza Martowskiego — Senior Frontend Developer, ponad 14 lat doświadczenia, 9 lat w React.js.",
+      "Przebieg kariery Grzegorza Martowskiego — Senior Frontend Developer, ponad 14 lat doświadczenia, prawie 10 lat w React.js.",
     blogTitle: "Blog",
     blogDescription:
       "Notatki techniczne o React, Next.js, e-commerce i pracy z AI w codziennym developmencie.",
@@ -106,6 +110,8 @@ const en: Dictionary = {
     languagesLabel: "Languages",
     certificationsLabel: "Certifications",
     ecosystemLabel: "Working environment",
+    initiativesLabel: "Internal initiatives",
+    personalProjectsLabel: "Personal projects",
   },
   blog: {
     title: "Blog",
@@ -128,7 +134,7 @@ const en: Dictionary = {
       "Grzegorz Martowski — Senior Frontend Developer (React, Next.js, TypeScript). Over 14 years of experience: e-commerce, SEO/CRO, payments.",
     portfolioTitle: "Portfolio",
     portfolioDescription:
-      "Career history of Grzegorz Martowski — Senior Frontend Developer, over 14 years of experience, 9 years with React.js.",
+      "Career history of Grzegorz Martowski — Senior Frontend Developer, over 14 years of experience, almost 10 years with React.js.",
     blogTitle: "Blog",
     blogDescription:
       "Technical notes on React, Next.js, e-commerce, and working with AI in day-to-day development.",

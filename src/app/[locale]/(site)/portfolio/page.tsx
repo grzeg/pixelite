@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 
-import { TimelineSplit } from "@/components/career/timeline-split";
+import { CareerTimeline } from "@/components/career/career-timeline";
 import {
-  getCareer,
   getCertifications,
   getEcosystem,
   getEducation,
   getLanguages,
+  getPersonalProjects,
 } from "@/content/career";
+import { getTimeline } from "@/content/timeline";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/i18n/metadata";
@@ -30,10 +31,11 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
     notFound();
   }
   const dict = getDictionary(locale);
-  const career = getCareer(locale);
+  const stages = getTimeline(locale);
   const education = getEducation(locale);
   const languages = getLanguages(locale);
   const certifications = getCertifications(locale);
+  const personalProjects = getPersonalProjects(locale);
   const ecosystem = getEcosystem();
 
   return (
@@ -44,8 +46,11 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
         <h2 className="mb-4 text-sm font-medium tracking-wide text-muted-foreground uppercase">
           {dict.portfolio.experienceLabel}
         </h2>
-        <TimelineSplit
-          entries={career}
+        <CareerTimeline
+          stages={stages}
+          initiativesLabel={dict.portfolio.initiativesLabel}
+          personalProjects={personalProjects}
+          personalProjectsLabel={dict.portfolio.personalProjectsLabel}
           education={education}
           educationLabel={dict.portfolio.educationLabel}
           languages={languages}
