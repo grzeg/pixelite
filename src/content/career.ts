@@ -1,18 +1,38 @@
 import type { Locale } from "@/i18n/config";
 
-export type CareerEntry = {
+export type CareerProject = {
   role: string;
+  /** Project the role belonged to; absent when the company has a single role. */
+  name?: string;
+  period: string;
+  bullets: string[];
+  tags: string[];
+};
+
+export type Initiative = {
+  title: string;
+  period: string;
+  bullets: string[];
+  tags: string[];
+};
+
+export type CareerEntry = {
   company: string;
   period: string;
-  summary: string;
-  highlights?: string[];
-  tags?: string[];
-  featured?: boolean;
+  projects: CareerProject[];
+  initiatives?: Initiative[];
+};
+
+export type PersonalProject = {
+  title: string;
+  period: string;
+  bullets: string[];
+  tags: string[];
 };
 
 export type Education = {
   school: string;
-  degrees: { degree: string; years: string }[];
+  degrees: { degree: string; years: string; note?: string }[];
 };
 
 export type Language = {
@@ -36,146 +56,528 @@ const ecosystem: EcosystemItem[] = [
   { label: "Claude Code", icon: "claude" },
 ];
 
-// Source of truth: the CV (public/cv/*.pdf). Every CV change = a change here. Newest first.
+// Source of truth: seevee (construct/apps/seevee/data/entries.json + profile.json).
+// Every change there = a change here, in both languages. Newest first.
 const career: Record<Locale, CareerEntry[]> = {
   pl: [
     {
-      role: "Senior Frontend Developer",
       company: "Xebia (dawniej PGS Software)",
       period: "01.2019 – obecnie",
-      summary:
-        "Ścieżka kariery: Frontend Developer (01.2019) → Senior Frontend Developer (10.2022). Praca w modelu usług dla klientów, zwykle w zespołach 4–5-osobowych: projekty w obszarach e-commerce (retail, turystyka), płatności, healthcare i compliance. Obecnie odpowiadam za kod oraz decyzje techniczne w obszarze funkcjonalności SEO i CRO w projekcie e-commerce (retail) w Next.js.",
-      highlights: [
-        "Biblioteka płatności (PCI): niezależna od frameworka implementacja płatności kartą w TypeScripcie (3D Secure, Apple Pay), zbudowana w dwuosobowym zespole.",
-        "Migracja 4000+ przekierowań (Akamai → Contentful): przekierowania dodają teraz sami użytkownicy CMS, bez angażowania wsparcia, SEO/CRO i DevOps.",
-        "Bezpieczeństwo zależności (Dependabot): wyeliminowane alerty w ok. 50 repozytoriach klienta, także we wspólnych bibliotekach frontendowych.",
-        "Wewnętrzna gildia React.js: od ponad roku jestem jej opiekunem i moderatorem (15–30+ uczestników z różnych projektów).",
+      projects: [
+        {
+          role: "Senior Frontend Developer",
+          name: "e-commerce (retail), Next.js",
+          period: "03.2026 – obecnie",
+          bullets: [
+            "Odpowiadam za kod oraz decyzje techniczne w obszarze funkcjonalności SEO i CRO. Współpracuję z klientem i specjalistami SEO/CRO.",
+            "Przeprowadziłem migrację ponad 4000 przekierowań z Akamai do Contentful (skrypt migracyjny w Node.js przygotowany w Claude Code), usuwając nieużywane i zduplikowane wpisy.",
+            "Wdrażam monitoring (Datadog), testy A/B i feature flags (Optimizely) oraz śledzenie zachowań użytkowników (Hotjar); przeprowadzam audyty Core Web Vitals i dostępności w Lighthouse.",
+            "Diagnozuję i naprawiam błędy z produkcji, korzystając z Datadog.",
+            "Prowadzę code review, także dla osób spoza zespołu; przy bardzo dużych lub generowanych przez AI pull requestach wspieram się Claude Code.",
+            "Pracuję z Claude Code i GitHub Copilot: daję agentom kontekst (zasady projektu, ograniczenia, granice komponentów), a zmiany od AI sprawdzam testami i code review.",
+            "Planuję sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzam standardy kodowania w zespole i dokumentuję je w Confluence.",
+            "Wspieram nowych członków zespołu w onboardingu (ostatnio wprowadzałem nowego programistę).",
+            "Stosowałem w swoim kodzie zasady DRY i SOLID.",
+          ],
+          tags: [
+            "Next.js",
+            "React Server Components",
+            "React",
+            "TypeScript",
+            "Node.js",
+            "Contentful",
+            "Akamai",
+            "Optimizely",
+            "Hotjar",
+            "Datadog",
+            "Lighthouse",
+            "Confluence",
+            "Claude Code",
+            "Context API",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "GitHub Copilot",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Senior Frontend Developer",
+          name: "e-commerce (turystyka), Next.js",
+          period: "08.2025 – 03.2026",
+          bullets: [
+            "Utrzymywałem i rozbudowywałem frontend platformy rezerwacji wyjazdów wakacyjnych (współpraca z zewnętrznym silnikiem wyszukiwania): dynamiczne filtry (m.in. data, cena, miejsce wyjazdu) i integracja bezpiecznych płatności.",
+            "Wdrażałem w zespole warianty testów A/B w Optimizely, definiowane przez Product Ownera; optymalizowałem wydajność frontendu.",
+            "Pair programming w pełnym wymiarze z drugim Senior Frontend Developerem przy budowie systemu dla dużego europejskiego touroperatora: każdą funkcjonalność znały dwie osoby.",
+            "Interfejs budowaliśmy na komponentach shadcn/ui (Radix UI), które dają część dostępności (obsługa klawiatury, ARIA).",
+            "Na co dzień pracowałem z asystentami AI: GitHub Copilot i Claude Code.",
+          ],
+          tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Optimizely",
+            "Core Web Vitals",
+            "Redux Toolkit",
+            "React Query",
+            "Context API",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "shadcn/ui",
+            "GitHub Copilot",
+            "Claude Code",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Senior Frontend Developer",
+          name: "aplikacja healthcare (odchudzanie), Next.js",
+          period: "04.2024 – 08.2025",
+          bullets: [
+            "Tworzyłem nowe funkcjonalności oraz rozbudowywałem i utrzymywałem aplikację w Next.js na rynek brytyjski, m.in. formularz zakupowy (checkout) do kroku płatności.",
+            "Wyeliminowałem alerty bezpieczeństwa Dependabota w ok. 50 repozytoriach klienta, także we wspólnych bibliotekach frontendowych (aktualizacje zależności, overrides, npm audit).",
+          ],
+          tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Redux Toolkit",
+            "React Query",
+            "Context API",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Senior Frontend Developer",
+          name: "platforma compliance, mikrofrontendy",
+          period: "10.2022 – 04.2024",
+          bullets: [
+            "Tworzyłem funkcjonalności w architekturze mikrofrontendów (Webpack Module Federation) i migrowałem funkcjonalności ze starego monolitu do niezależnie wdrażanych mikrofrontendów.",
+            "Rozbudowywałem wspólną bibliotekę komponentów (design system) w Storybooku i uczestniczyłem w sesjach planowania architektury.",
+          ],
+          tags: [
+            "React",
+            "TypeScript",
+            "Webpack Module Federation",
+            "Storybook",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "React Router",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Frontend Developer",
+          name: "back office kart podarunkowych",
+          period: "01.2022 – 10.2022",
+          bullets: [
+            "Zbudowałem aplikację w React.js dla zespołów operacyjnych i finansowych: filtrowanie, sortowanie i raporty finansowe.",
+          ],
+          tags: [
+            "React",
+            "TypeScript",
+            "Ant Design",
+            "Jest",
+            "Webpack",
+            "i18next",
+            "JWT",
+            "REST API",
+            "Testing Library",
+            "Cypress",
+            "React Router",
+          ],
+        },
+        {
+          role: "Frontend Developer",
+          name: "biblioteka płatności (PCI)",
+          period: "01.2019 – 01.2022",
+          bullets: [
+            "W dwuosobowym zespole współtworzyłem bibliotekę do obsługi płatności kartą (3D Secure, Apple Pay, Visa Checkout), niezależną od frameworka, z bezpiecznym przechowywaniem danych między domenami (Publish-Subscribe, postMessage, iframe). Odpowiadałem za Apple Pay, Visa Checkout i montowanie pól płatności na stronie. Po roku wdrożyliśmy TypeScript.",
+          ],
+          tags: ["TypeScript", "3D Secure", "Apple Pay", "postMessage", "iframe"],
+        },
       ],
-      tags: [
-        "React",
-        "Next.js (App Router)",
-        "React Server Components",
-        "TypeScript",
-        "Node.js (skrypty)",
-        "Webpack Module Federation",
-        "Storybook",
-        "Optimizely",
-        "Datadog",
-        "Hotjar",
-        "Lighthouse",
-        "Core Web Vitals",
-        "Contentful",
-        "Akamai",
-        "PCI",
-        "3D Secure",
-        "Apple Pay",
-        "SEO",
-        "CRO",
-        "Claude Code",
+      initiatives: [
+        {
+          title: "Gildia React.js (opiekun i moderator)",
+          period: "09.2025 – obecnie",
+          bullets: [
+            "Opiekun i moderator wewnętrznej gildii React.js (15–30+ uczestników z różnych projektów).",
+            "Wystąpienia: „React Compiler – koniec useMemo, useCallback i memo?”, „PostHog – narzędzie do wszystkiego, ale czy na pewno?”, „shadcn/ui – useCopyAndPaste()”.",
+          ],
+          tags: ["React"],
+        },
       ],
-      featured: true,
     },
     {
-      role: "Frontend Developer",
       company: "Avra sp. z o.o.",
       period: "10.2014 – 12.2018",
-      summary:
-        "Rozwój i utrzymanie platformy jednego z największych dostawców benefitów pracowniczych w Polsce. Migracja frontendu z jQuery do React.js w nowej architekturze mikroserwisowej.",
-      tags: ["React", "JavaScript", "AngularJS", "jQuery", "HTML5", "CSS3", "PHP/Symfony", "Git"],
+      projects: [
+        {
+          role: "Frontend Developer",
+          name: "platforma benefitów pracowniczych",
+          period: "10.2014 – 12.2018",
+          bullets: [
+            "Rozwijałem i utrzymywałem platformę jednego z największych dostawców benefitów pracowniczych w Polsce.",
+            "Pracowałem nad migracją frontendu z jQuery do React.js oraz wdrażaniem nowych projektów graficznych w nowej architekturze mikroserwisowej (migracja z monolitu).",
+            "Stosowałem w swoim kodzie zasady DRY i SOLID.",
+          ],
+          tags: [
+            "React",
+            "JavaScript",
+            "AngularJS",
+            "jQuery",
+            "HTML5",
+            "CSS3",
+            "PHP/Symfony",
+            "Git",
+            "Jest",
+          ],
+        },
+      ],
     },
     {
-      role: "Freelance Web Developer",
       company: "Pixelite",
       period: "06.2014 – 12.2018",
-      summary: "Własna działalność, równolegle z pracą w Avra.",
+      projects: [
+        {
+          role: "Freelance Web Developer",
+          period: "06.2014 – 12.2018",
+          bullets: [],
+          tags: [],
+        },
+      ],
     },
     {
-      role: "Junior Web Developer",
       company: "The Green Line",
       period: "05.2014 – 10.2014",
-      summary: "Junior Web Developer.",
+      projects: [
+        {
+          role: "Junior Web Developer",
+          period: "05.2014 – 10.2014",
+          bullets: [],
+          tags: [],
+        },
+      ],
     },
     {
-      role: "Junior Web Developer",
       company: "Funmedia",
       period: "10.2013 – 04.2014",
-      summary: "Junior Web Developer.",
+      projects: [
+        {
+          role: "Junior Web Developer",
+          period: "10.2013 – 04.2014",
+          bullets: [],
+          tags: [],
+        },
+      ],
     },
     {
-      role: "Junior Web Developer / Publisher",
       company: "Credit Suisse CoE Wrocław",
       period: "07.2012 – 04.2013",
-      summary: "Junior Web Developer / Publisher.",
+      projects: [
+        {
+          role: "Junior Web Developer / Publisher",
+          period: "07.2012 – 04.2013",
+          bullets: [],
+          tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
+        },
+      ],
     },
   ],
   en: [
     {
-      role: "Senior Frontend Developer",
       company: "Xebia (formerly PGS Software)",
       period: "01.2019 – present",
-      summary:
-        "Career progression: Frontend Developer (01.2019) → Senior Frontend Developer (10.2022). Client-services model, usually in teams of 4–5: projects in e-commerce (retail, travel), payments, healthcare and compliance. I currently own the codebase and technical decisions for SEO and CRO features on a retail e-commerce project in Next.js.",
-      highlights: [
-        "Payments library (PCI): a framework-agnostic card payment implementation in TypeScript (3D Secure, Apple Pay), built in a two-person team.",
-        "Migration of 4,000+ redirects (Akamai → Contentful): CMS users now add redirects themselves, without involving support, SEO/CRO or DevOps.",
-        "Dependency security (Dependabot): resolved security alerts across ~50 client repositories, including shared frontend libraries.",
-        "Internal React.js guild: lead and moderator for over a year (15–30+ attendees from various projects).",
+      projects: [
+        {
+          role: "Senior Frontend Developer",
+          name: "e-commerce (retail), Next.js",
+          period: "03.2026 – present",
+          bullets: [
+            "Own the codebase and technical decisions for SEO and CRO features; collaborate with the client and SEO/CRO specialists.",
+            "Plan sprints together with the client's Product Owner; introduce coding standards in the team and document them in Confluence.",
+            "Migrated over 4,000 redirects from Akamai to Contentful (migration script written in Node.js with Claude Code), removing unused and duplicate entries.",
+            "Implement monitoring (Datadog), A/B tests and feature flags (Optimizely) and user behavior tracking (Hotjar); run Core Web Vitals and accessibility audits in Lighthouse.",
+            "Diagnose and fix production issues using Datadog.",
+            "Conduct code reviews, including for people outside the team; for very large or AI-generated pull requests use Claude Code for support.",
+            "Work with Claude Code and GitHub Copilot: give agents context (project rules, constraints, component boundaries) and check AI changes with tests and code review.",
+            "Support new team members in onboarding (most recently onboarded a new developer).",
+          ],
+          tags: [
+            "Next.js",
+            "React Server Components",
+            "React",
+            "TypeScript",
+            "Node.js",
+            "Contentful",
+            "Akamai",
+            "Optimizely",
+            "Hotjar",
+            "Datadog",
+            "Lighthouse",
+            "Confluence",
+            "Claude Code",
+            "Context API",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "GitHub Copilot",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Senior Frontend Developer",
+          name: "e-commerce (travel), Next.js",
+          period: "08.2025 – 03.2026",
+          bullets: [
+            "Maintained and extended the frontend of a holiday booking platform (integrated with an external search engine): dynamic filters (e.g. date, price, departure point) and secure payment integration.",
+            "Implemented A/B test variants in Optimizely, defined by the Product Owner; optimized frontend performance.",
+            "Pair-programmed full time with another Senior Frontend Developer on a system for a large European tour operator: every feature was known to two people.",
+            "Built the UI on shadcn/ui components (Radix UI), which cover part of accessibility (keyboard support, ARIA).",
+            "Worked daily with AI assistants: GitHub Copilot and Claude Code.",
+          ],
+          tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Optimizely",
+            "Core Web Vitals",
+            "Redux Toolkit",
+            "React Query",
+            "Context API",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "shadcn/ui",
+            "GitHub Copilot",
+            "Claude Code",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Senior Frontend Developer",
+          name: "healthcare app (weight loss), Next.js",
+          period: "04.2024 – 08.2025",
+          bullets: [
+            "Built new features and extended and maintained a Next.js application for the UK market, including checkout up to the payment step.",
+            "Resolved security alerts from GitHub Dependabot reports across ~50 client repositories, including shared frontend libraries, through dependency upgrades, overrides and npm audit.",
+          ],
+          tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Redux Toolkit",
+            "React Query",
+            "Context API",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Senior Frontend Developer",
+          name: "compliance platform, microfrontends",
+          period: "10.2022 – 04.2024",
+          bullets: [
+            "Built features in a microfrontend architecture (Webpack Module Federation) and migrated features from a legacy monolith to independently deployed microfrontends.",
+            "Extended the shared component library (design system) in Storybook and took part in architecture planning sessions.",
+          ],
+          tags: [
+            "React",
+            "TypeScript",
+            "Webpack Module Federation",
+            "Storybook",
+            "REST API",
+            "Jest",
+            "Testing Library",
+            "Cypress",
+            "React Router",
+            "Azure DevOps",
+          ],
+        },
+        {
+          role: "Frontend Developer",
+          name: "gift card back office",
+          period: "01.2022 – 10.2022",
+          bullets: [
+            "Built a React application for operations and finance teams: filtering, sorting and financial reports.",
+          ],
+          tags: [
+            "React",
+            "TypeScript",
+            "Ant Design",
+            "Jest",
+            "Webpack",
+            "i18next",
+            "JWT",
+            "REST API",
+            "Testing Library",
+            "Cypress",
+            "React Router",
+          ],
+        },
+        {
+          role: "Frontend Developer",
+          name: "payments library (PCI)",
+          period: "01.2019 – 01.2022",
+          bullets: [
+            "In a two-person team, co-built a framework-agnostic library for card payments (3D Secure, Apple Pay, Visa Checkout), with secure cross-domain data storage (Publish-Subscribe, postMessage, iframe). Responsible for Apple Pay, Visa Checkout and mounting the payment fields on the page. We introduced TypeScript after a year.",
+          ],
+          tags: ["TypeScript", "3D Secure", "Apple Pay", "postMessage", "iframe"],
+        },
       ],
-      tags: [
-        "React",
-        "Next.js (App Router)",
-        "React Server Components",
-        "TypeScript",
-        "Node.js (scripting)",
-        "Webpack Module Federation",
-        "Storybook",
-        "Optimizely",
-        "Datadog",
-        "Hotjar",
-        "Lighthouse",
-        "Core Web Vitals",
-        "Contentful",
-        "Akamai",
-        "PCI",
-        "3D Secure",
-        "Apple Pay",
-        "SEO",
-        "CRO",
-        "Claude Code",
+      initiatives: [
+        {
+          title: "React.js guild (lead and moderator)",
+          period: "09.2025 – present",
+          bullets: [
+            "Lead and moderator of the internal React.js guild (15–30+ attendees from various projects).",
+            "Talks: “React Compiler – the end of useMemo, useCallback and memo?”, “PostHog – a tool for everything, but is it really?”, “shadcn/ui – useCopyAndPaste()”.",
+          ],
+          tags: ["React"],
+        },
       ],
-      featured: true,
     },
     {
-      role: "Frontend Developer",
       company: "Avra sp. z o.o.",
       period: "10.2014 – 12.2018",
-      summary:
-        "Developed and maintained the platform of one of the largest employee benefits providers in Poland. Migrated the frontend from jQuery to React.js within a new microservice architecture.",
-      tags: ["React", "JavaScript", "AngularJS", "jQuery", "HTML5", "CSS3", "PHP/Symfony", "Git"],
+      projects: [
+        {
+          role: "Frontend Developer",
+          name: "employee benefits platform",
+          period: "10.2014 – 12.2018",
+          bullets: [
+            "Developed and maintained the platform of one of the largest employee benefits providers in Poland.",
+            "Worked on migrating the frontend from jQuery to React.js and implementing new designs within a new microservice architecture (migration from a monolith).",
+          ],
+          tags: [
+            "React",
+            "JavaScript",
+            "AngularJS",
+            "jQuery",
+            "HTML5",
+            "CSS3",
+            "PHP/Symfony",
+            "Git",
+            "Jest",
+          ],
+        },
+      ],
     },
     {
-      role: "Freelance Web Developer",
       company: "Pixelite",
       period: "06.2014 – 12.2018",
-      summary: "Own freelance practice, concurrent with the Avra role.",
+      projects: [
+        {
+          role: "Freelance Web Developer",
+          period: "06.2014 – 12.2018",
+          bullets: [],
+          tags: [],
+        },
+      ],
     },
     {
-      role: "Junior Web Developer",
       company: "The Green Line",
       period: "05.2014 – 10.2014",
-      summary: "Junior Web Developer.",
+      projects: [
+        {
+          role: "Junior Web Developer",
+          period: "05.2014 – 10.2014",
+          bullets: [],
+          tags: [],
+        },
+      ],
     },
     {
-      role: "Junior Web Developer",
       company: "Funmedia",
       period: "10.2013 – 04.2014",
-      summary: "Junior Web Developer.",
+      projects: [
+        {
+          role: "Junior Web Developer",
+          period: "10.2013 – 04.2014",
+          bullets: [],
+          tags: [],
+        },
+      ],
     },
     {
-      role: "Junior Web Developer / Publisher",
       company: "Credit Suisse CoE Wrocław",
       period: "07.2012 – 04.2013",
-      summary: "Junior Web Developer / Publisher.",
+      projects: [
+        {
+          role: "Junior Web Developer / Publisher",
+          period: "07.2012 – 04.2013",
+          bullets: [],
+          tags: ["HTML5", "CSS3", "JavaScript", "jQuery"],
+        },
+      ],
+    },
+  ],
+};
+
+const personalProjects: Record<Locale, PersonalProject[]> = {
+  pl: [
+    {
+      title: "Bella Mąka (bellamaka.pl)",
+      period: "09.2026",
+      bullets: [
+        "Dwujęzyczna (PL/EN) strona lokalnej pizzerii, zbudowana z użyciem Claude Code.",
+        "Kilka agentów Claude Code pracowało równolegle w Herdr. Zasady projektu dla agentów są w AGENTS.md i CLAUDE.md, a zmiany od AI pilnują testy (Vitest, Playwright), hooki i CI.",
+        "Lighthouse: ok. 100 pkt w każdej kategorii, także w dostępności.",
+        "Kod: github.com/grzeg/bella-maka",
+      ],
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Sanity",
+        "Storybook",
+        "Vitest",
+        "Playwright",
+        "Vercel",
+        "Claude Code",
+        "Herdr",
+      ],
+    },
+  ],
+  en: [
+    {
+      title: "Bella Mąka (bellamaka.pl)",
+      period: "09.2026",
+      bullets: [
+        "Bilingual (PL/EN) website for a local pizzeria, built with Claude Code.",
+        "Ran several Claude Code agents in parallel in Herdr. Project rules for agents live in AGENTS.md and CLAUDE.md; tests (Vitest, Playwright), hooks and CI guard AI changes.",
+        "Lighthouse: about 100 in every category, accessibility included.",
+        "Code: github.com/grzeg/bella-maka",
+      ],
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Sanity",
+        "Storybook",
+        "Vitest",
+        "Playwright",
+        "Vercel",
+        "Claude Code",
+        "Herdr",
+      ],
     },
   ],
 };
@@ -184,43 +586,95 @@ const education: Record<Locale, Education> = {
   pl: {
     school: "Politechnika Wrocławska",
     degrees: [
-      { degree: "Mgr inż., Teleinformatyka", years: "2007–2012" },
-      { degree: "Lic., Zarządzanie", years: "2010–2013" },
+      {
+        degree: "Teleinformatyka (mgr inż.)",
+        years: "2007–2012",
+        note: "Wydział Informatyki i Telekomunikacji (dawniej Wydział Elektroniki)",
+      },
+      {
+        degree: "Zarządzanie (licencjat)",
+        years: "2010–2013",
+        note: "Wydział Zarządzania (dawniej Wydział Informatyki i Zarządzania)",
+      },
     ],
   },
   en: {
     school: "Wrocław University of Science and Technology",
     degrees: [
-      { degree: "MEng, Teleinformatics", years: "2007–2012" },
-      { degree: "Bachelor’s degree, Management", years: "2010–2013" },
+      {
+        degree: "Teleinformatics (MEng)",
+        years: "2007–2012",
+        note: "Faculty of Information and Communication Technology (formerly Faculty of Electronics)",
+      },
+      {
+        degree: "Management (Bachelor's degree)",
+        years: "2010–2013",
+        note: "Faculty of Management (formerly Faculty of Computer Science and Management)",
+      },
     ],
   },
 };
 
 const languages: Record<Locale, Language[]> = {
   pl: [
-    { name: "Angielski", level: "C1" },
-    { name: "Niemiecki", level: "B1" },
+    {
+      name: "Polski",
+      level: "ojczysty",
+    },
+    {
+      name: "Angielski",
+      level: "C1",
+    },
+    {
+      name: "Niemiecki",
+      level: "B1",
+    },
   ],
   en: [
-    { name: "English", level: "C1" },
-    { name: "German", level: "B1" },
+    {
+      name: "Polish",
+      level: "native",
+    },
+    {
+      name: "English",
+      level: "C1",
+    },
+    {
+      name: "German",
+      level: "B1",
+    },
   ],
 };
 
 const certifications: Record<Locale, Certification[]> = {
   pl: [
-    { name: "Google Cloud Generative AI Leader", date: "06.2026" },
-    { name: "Professional Scrum Master I (PSM I)", date: "10.2016" },
+    {
+      name: "Google Cloud Generative AI Leader",
+      date: "06.2026",
+    },
+    {
+      name: "Professional Scrum Master I (PSM I)",
+      date: "10.2016",
+    },
   ],
   en: [
-    { name: "Google Cloud Generative AI Leader", date: "06.2026" },
-    { name: "Professional Scrum Master I (PSM I)", date: "10.2016" },
+    {
+      name: "Google Cloud Generative AI Leader",
+      date: "06.2026",
+    },
+    {
+      name: "Professional Scrum Master I (PSM I)",
+      date: "10.2016",
+    },
   ],
 };
 
 export function getCareer(locale: Locale): CareerEntry[] {
   return career[locale];
+}
+
+export function getPersonalProjects(locale: Locale): PersonalProject[] {
+  return personalProjects[locale];
 }
 
 export function getEducation(locale: Locale): Education {
