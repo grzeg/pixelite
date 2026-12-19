@@ -71,7 +71,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Senior Frontend Developer",
-          name: "e-commerce (retail), Next.js",
+          name: "e-commerce (branża nikotynowa), Next.js",
           period: "03.2026 – obecnie",
           bullets: [
             "Odpowiadam za kod oraz decyzje techniczne w obszarze funkcjonalności SEO i CRO. Współpracuję z klientem i specjalistami SEO/CRO.",
@@ -336,7 +336,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Senior Frontend Developer",
-          name: "e-commerce (retail), Next.js",
+          name: "e-commerce (nicotine industry), Next.js",
           period: "03.2026 – present",
           bullets: [
             "Own the codebase and technical decisions for SEO and CRO features; collaborate with the client and SEO/CRO specialists.",
