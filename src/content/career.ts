@@ -28,6 +28,8 @@ export type PersonalProject = {
   period: string;
   bullets: string[];
   tags: string[];
+  /** Source repository, rendered as a link next to the title. */
+  repoUrl?: string;
 };
 
 export type Education = {
@@ -251,6 +253,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Freelance Web Developer",
+          name: "freelance, strony dla mikrofirm, współpraca z grafikiem",
           period: "06.2014 – 12.2018",
           bullets: [],
           tags: [
@@ -272,6 +275,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Junior Web Developer",
+          name: "platforma rozliczeniowa dla firmy MLM",
           period: "05.2014 – 10.2014",
           bullets: [],
           tags: [
@@ -294,6 +298,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Junior Web Developer",
+          name: "platforma kursów e-learningowych",
           period: "10.2013 – 04.2014",
           bullets: [],
           tags: ["PHP", "Zend", "JavaScript", "jQuery", "CSS3", "HTML"],
@@ -306,6 +311,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Junior Web Developer / Publisher",
+          name: "utrzymanie stron korporacyjnych i formularzy",
           period: "07.2012 – 04.2013",
           bullets: [],
           tags: ["HTML", "CSS3", "JavaScript", "jQuery"],
@@ -503,6 +509,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Freelance Web Developer",
+          name: "freelance, websites for micro-businesses, working with a designer",
           period: "06.2014 – 12.2018",
           bullets: [],
           tags: [
@@ -524,6 +531,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Junior Web Developer",
+          name: "billing platform for an MLM company",
           period: "05.2014 – 10.2014",
           bullets: [],
           tags: [
@@ -546,6 +554,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Junior Web Developer",
+          name: "e-learning course platform",
           period: "10.2013 – 04.2014",
           bullets: [],
           tags: ["PHP", "Zend", "JavaScript", "jQuery", "CSS3", "HTML"],
@@ -558,6 +567,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Junior Web Developer / Publisher",
+          name: "maintenance of corporate websites and forms",
           period: "07.2012 – 04.2013",
           bullets: [],
           tags: ["HTML", "CSS3", "JavaScript", "jQuery"],
@@ -572,11 +582,11 @@ const personalProjects: Record<Locale, PersonalProject[]> = {
     {
       title: "Bella Mąka (bellamaka.pl)",
       period: "09.2026",
+      repoUrl: "https://github.com/grzeg/bella-maka",
       bullets: [
         "Dwujęzyczna (PL/EN) strona lokalnej pizzerii, zbudowana z użyciem Claude Code.",
         "Kilka agentów Claude Code pracowało równolegle w Herdr. Zasady projektu dla agentów są w AGENTS.md i CLAUDE.md, a zmiany od AI pilnują testy (Vitest, Playwright), hooki i CI.",
         "Lighthouse: ok. 100 pkt w każdej kategorii, także w dostępności.",
-        "Kod: github.com/grzeg/bella-maka",
       ],
       tags: [
         "Next.js",
@@ -597,11 +607,11 @@ const personalProjects: Record<Locale, PersonalProject[]> = {
     {
       title: "Bella Mąka (bellamaka.pl)",
       period: "09.2026",
+      repoUrl: "https://github.com/grzeg/bella-maka",
       bullets: [
         "Bilingual (PL/EN) website for a local pizzeria, built with Claude Code.",
         "Ran several Claude Code agents in parallel in Herdr. Project rules for agents live in AGENTS.md and CLAUDE.md; tests (Vitest, Playwright), hooks and CI guard AI changes.",
         "Lighthouse: about 100 in every category, accessibility included.",
-        "Code: github.com/grzeg/bella-maka",
       ],
       tags: [
         "Next.js",
