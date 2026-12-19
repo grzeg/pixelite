@@ -62,12 +62,12 @@ const levelSpec: Record<Level, { spine: number; node: string; color: string }> =
   junior: {
     spine: 1,
     node: "0.5rem",
-    color: "color-mix(in oklab, var(--foreground) 25%, transparent)",
+    color: "color-mix(in oklab, var(--foreground) 25%, var(--background))",
   },
   mid: {
     spine: 2,
     node: "0.75rem",
-    color: "color-mix(in oklab, var(--foreground) 50%, transparent)",
+    color: "color-mix(in oklab, var(--foreground) 50%, var(--background))",
   },
   senior: { spine: 4, node: "1rem", color: "var(--brand-orange)" },
 };
@@ -87,32 +87,52 @@ const levelStyle: Record<Level, { title: string; node: string }> = {
   },
 };
 
-function levelVars(level: Level): CSSProperties {
-  const { spine, node, color } = levelSpec[level];
-  return { "--spine": `${spine}px`, "--node": node, "--c": color } as CSSProperties;
+// Left edge of a line of this width, in whole pixels (-1, -1, -2 for 1, 2, 4px): the line stays
+// on the pixel grid and is not blurred by a half-pixel offset. Lines and bridge share it.
+function edge(spine: number): number {
+  return Math.floor(-spine / 2);
 }
 
-// Every spine is centred on the left edge of its column, so lines of different widths share
-// one axis and the bridge can taper between them without a kink.
+function levelVars(level: Level): CSSProperties {
+  const { spine, node, color } = levelSpec[level];
+  return {
+    "--spine": `${spine}px`,
+    "--edge": `${edge(spine)}px`,
+    "--node": node,
+    "--c": color,
+  } as CSSProperties;
+}
+
+// Every spine is centred (to the whole pixel) on the left edge of its column, so lines of
+// different widths share one axis and the bridge can taper between them without a kink.
+// Colours are opaque: translucent ones would darken wherever two pieces overlap.
 const spineLine =
-  "before:absolute before:top-0 before:bottom-0 before:left-0 before:w-(--spine) before:-translate-x-1/2 before:bg-(--c) before:content-['']";
+  "before:absolute before:top-0 before:bottom-0 before:left-(--edge) before:w-(--spine) before:bg-(--c) before:content-['']";
 
 // On a phone the stage title sits above its entries; the line runs beside it too, so it never breaks.
 const mobileSpineLine =
-  "max-sm:before:absolute max-sm:before:top-0 max-sm:before:bottom-0 max-sm:before:left-0 max-sm:before:w-(--spine) max-sm:before:-translate-x-1/2 max-sm:before:bg-(--c) max-sm:before:content-['']";
+  "max-sm:before:absolute max-sm:before:top-0 max-sm:before:bottom-0 max-sm:before:left-(--edge) max-sm:before:w-(--spine) max-sm:before:bg-(--c) max-sm:before:content-['']";
 
 /** A trapezoid that carries the line from one stage's width and colour into the next one's. */
 function Bridge({ from, to }: { from: Level; to: Level }) {
   const a = levelSpec[from];
   const b = levelSpec[to];
+  // The box spans the widest line; x = 0 is its left edge, the column axis is at `origin`.
+  const origin = -edge(Math.max(a.spine, b.spine));
+  const x = (spine: number) => [origin + edge(spine), origin + edge(spine) + spine];
+  const [a0, a1] = x(a.spine);
+  const [b0, b1] = x(b.spine);
   return (
     <div aria-hidden="true" className="grid grid-cols-1 gap-x-8 sm:grid-cols-[9.5rem_1fr]">
       <div className="relative h-8 sm:col-start-2">
         <span
-          className="absolute inset-y-0 left-0 w-1 -translate-x-1/2"
+          // 1px overlap at both ends hides the hairline a fractional section height would leave.
+          className="absolute -inset-y-px"
           style={{
+            left: edge(Math.max(a.spine, b.spine)),
+            width: Math.max(a.spine, b.spine),
             backgroundImage: `linear-gradient(in oklab to bottom, ${a.color}, ${b.color})`,
-            clipPath: `polygon(calc(50% - ${a.spine / 2}px) 0, calc(50% + ${a.spine / 2}px) 0, calc(50% + ${b.spine / 2}px) 100%, calc(50% - ${b.spine / 2}px) 100%)`,
+            clipPath: `polygon(${a0}px 0, ${a1}px 0, ${b1}px 100%, ${b0}px 100%)`,
           }}
         />
       </div>
