@@ -1,11 +1,14 @@
 import type { Locale } from "@/i18n/config";
 
+/** A bullet point, optionally with a nested list under it. */
+export type Bullet = string | { text: string; items: string[] };
+
 export type CareerProject = {
   role: string;
   /** Project the role belonged to; absent when the company has a single role. */
   name?: string;
   period: string;
-  bullets: string[];
+  bullets: Bullet[];
   tags: string[];
 };
 
@@ -226,10 +229,17 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Frontend Developer",
-          name: "platforma benefitów pracowniczych",
+          name: "platformy webowe",
           period: "10.2014 – 12.2018",
           bullets: [
-            "Rozwijałem i utrzymywałem platformę jednego z największych dostawców benefitów pracowniczych w Polsce.",
+            {
+              text: "Rozwijałem i utrzymywałem:",
+              items: [
+                "platformę jednego z największych dostawców benefitów pracowniczych w Polsce,",
+                "forum klientów jednej z dwóch największych sieci marketów budowlanych w Polsce,",
+                "serwis łączący klientów ze specjalistami: klient opisuje zlecenie, a wykonawcy odpowiadają wycenami.",
+              ],
+            },
             "Pracowałem nad migracją frontendu z jQuery do React.js oraz wdrażaniem nowych projektów graficznych w nowej architekturze mikroserwisowej (migracja z monolitu).",
             "Stosowałem w swoim kodzie zasady DRY i SOLID.",
           ],
@@ -483,10 +493,17 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Frontend Developer",
-          name: "employee benefits platform",
+          name: "web platforms",
           period: "10.2014 – 12.2018",
           bullets: [
-            "Developed and maintained the platform of one of the largest employee benefits providers in Poland.",
+            {
+              text: "Developed and maintained:",
+              items: [
+                "the platform of one of the largest employee benefits providers in Poland,",
+                "a customer forum for one of the two largest DIY retail chains in Poland,",
+                "a marketplace connecting customers with local specialists: a customer describes a job and contractors reply with quotes.",
+              ],
+            },
             "Worked on migrating the frontend from jQuery to React.js and implementing new designs within a new microservice architecture (migration from a monolith).",
           ],
           tags: [

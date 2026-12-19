@@ -4,6 +4,7 @@ import { siClaudecode, siJetbrains } from "simple-icons";
 
 import { Badge } from "@/components/ui/badge";
 import type {
+  Bullet,
   Certification,
   Education,
   EcosystemItem,
@@ -44,13 +45,24 @@ function TagList({ tags }: { tags: string[] }) {
   );
 }
 
-function BulletList({ items }: { items: string[] }) {
+function BulletList({ items }: { items: Bullet[] }) {
   if (items.length === 0) return null;
   return (
     <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-4 text-sm text-muted-foreground">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
-      ))}
+      {items.map((item) =>
+        typeof item === "string" ? (
+          <li key={item}>{item}</li>
+        ) : (
+          <li key={item.text}>
+            {item.text}
+            <ul className="mt-1.5 flex list-[circle] flex-col gap-1.5 pl-4">
+              {item.items.map((sub) => (
+                <li key={sub}>{sub}</li>
+              ))}
+            </ul>
+          </li>
+        ),
+      )}
     </ul>
   );
 }

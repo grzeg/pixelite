@@ -1,6 +1,6 @@
 import type { Locale } from "@/i18n/config";
 
-import { getCareer } from "./career";
+import { getCareer, type Bullet } from "./career";
 
 export type Level = "junior" | "mid" | "senior";
 
@@ -10,7 +10,7 @@ export type TimelineItem = {
   /** Project the role belonged to. */
   name?: string;
   period: string;
-  bullets: string[];
+  bullets: Bullet[];
   tags: string[];
   /** An internal initiative running alongside the job, not a role of its own. */
   initiative?: boolean;
