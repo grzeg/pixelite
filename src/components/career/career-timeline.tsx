@@ -151,7 +151,7 @@ function ItemHeading({
 }) {
   const secondary = item.initiative
     ? initiativesLabel
-    : item.role !== stageTitle
+    : item.role !== stageTitle && !item.name
       ? item.role
       : null;
   return (
