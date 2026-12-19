@@ -1,4 +1,5 @@
 import { Apple, ChevronRight } from "lucide-react";
+import { Fragment, type CSSProperties } from "react";
 import { siClaudecode, siJetbrains } from "simple-icons";
 
 import { Badge } from "@/components/ui/badge";
@@ -54,25 +55,70 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-// The spine thickens and its node grows with the level: the line itself shows the climb
-// from junior to senior. --spine is the line width, --node the marker diameter.
-const levelStyle: Record<Level, { line: string; title: string; node: string }> = {
+// The spine thickens, warms up and its node grows with the level: the line itself shows the
+// climb from junior to senior. Width, node size and colour live in one spec, so the line of a
+// stage and the bridge that tapers into the next stage use exactly the same values.
+const levelSpec: Record<Level, { spine: number; node: string; color: string }> = {
   junior: {
-    line: "border-foreground/25 [--spine:1px] [--node:0.5rem]",
+    spine: 1,
+    node: "0.5rem",
+    color: "color-mix(in oklab, var(--foreground) 25%, transparent)",
+  },
+  mid: {
+    spine: 2,
+    node: "0.75rem",
+    color: "color-mix(in oklab, var(--foreground) 50%, transparent)",
+  },
+  senior: { spine: 4, node: "1rem", color: "var(--brand-orange)" },
+};
+
+const levelStyle: Record<Level, { title: string; node: string }> = {
+  junior: {
     title: "text-sm font-medium",
     node: "bg-background ring-1 ring-foreground/40",
   },
   mid: {
-    line: "border-foreground/50 [--spine:2px] [--node:0.75rem]",
     title: "text-base font-semibold",
     node: "bg-foreground/70",
   },
   senior: {
-    line: "border-brand-orange [--spine:4px] [--node:1rem]",
     title: "text-xl font-semibold",
     node: "bg-brand-orange ring-4 ring-background",
   },
 };
+
+function levelVars(level: Level): CSSProperties {
+  const { spine, node, color } = levelSpec[level];
+  return { "--spine": `${spine}px`, "--node": node, "--c": color } as CSSProperties;
+}
+
+// Every spine is centred on the left edge of its column, so lines of different widths share
+// one axis and the bridge can taper between them without a kink.
+const spineLine =
+  "before:absolute before:top-0 before:bottom-0 before:left-0 before:w-(--spine) before:-translate-x-1/2 before:bg-(--c) before:content-['']";
+
+// On a phone the stage title sits above its entries; the line runs beside it too, so it never breaks.
+const mobileSpineLine =
+  "max-sm:before:absolute max-sm:before:top-0 max-sm:before:bottom-0 max-sm:before:left-0 max-sm:before:w-(--spine) max-sm:before:-translate-x-1/2 max-sm:before:bg-(--c) max-sm:before:content-['']";
+
+/** A trapezoid that carries the line from one stage's width and colour into the next one's. */
+function Bridge({ from, to }: { from: Level; to: Level }) {
+  const a = levelSpec[from];
+  const b = levelSpec[to];
+  return (
+    <div aria-hidden="true" className="grid grid-cols-1 gap-x-8 sm:grid-cols-[9.5rem_1fr]">
+      <div className="relative h-8 sm:col-start-2">
+        <span
+          className="absolute inset-y-0 left-0 w-1 -translate-x-1/2"
+          style={{
+            backgroundImage: `linear-gradient(in oklab to bottom, ${a.color}, ${b.color})`,
+            clipPath: `polygon(calc(50% - ${a.spine / 2}px) 0, calc(50% + ${a.spine / 2}px) 0, calc(50% + ${b.spine / 2}px) 100%, calc(50% - ${b.spine / 2}px) 100%)`,
+          }}
+        />
+      </div>
+    </div>
+  );
+}
 
 function ItemHeading({
   item,
@@ -107,12 +153,15 @@ function TimelineEntry({
   stageTitle,
   initiativesLabel,
   open,
+  fadeOut,
 }: {
   item: TimelineItem;
   level: Level;
   stageTitle: string;
   initiativesLabel: string;
   open: boolean;
+  /** The oldest entry: its line fades out into the past instead of stopping. */
+  fadeOut: boolean;
 }) {
   const style = levelStyle[level];
   const expandable = item.bullets.length > 0 || item.tags.length > 0;
@@ -124,10 +173,12 @@ function TimelineEntry({
   );
 
   return (
-    <li className={`relative border-l-(length:--spine) pb-5 pl-6 last:pb-0 ${style.line}`}>
+    <li
+      className={`relative pb-5 pl-6 ${spineLine} ${fadeOut ? "before:mask-[linear-gradient(to_bottom,black_55%,transparent)]" : ""}`}
+    >
       <span
         aria-hidden="true"
-        className={`absolute top-1 left-[calc(var(--spine)/-2)] size-(--node) -translate-x-1/2 rounded-full ${item.initiative ? "bg-background ring-2 ring-brand-orange" : style.node}`}
+        className={`absolute top-1 left-0 size-(--node) -translate-x-1/2 rounded-full ${item.initiative ? "bg-background ring-2 ring-brand-orange" : style.node}`}
       />
       {expandable ? (
         <details open={open} className="group">
@@ -189,32 +240,41 @@ export function CareerTimeline({
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col">
-        {stages.map((stage, stageIndex) => (
-          <section
-            key={`${stage.level}-${stage.period}`}
-            aria-labelledby={`stage-${stageIndex}`}
-            className="grid grid-cols-1 gap-x-8 gap-y-3 pb-6 last:pb-0 sm:grid-cols-[9.5rem_1fr]"
-          >
-            <div className="sm:sticky sm:top-6 sm:self-start">
-              <h3 id={`stage-${stageIndex}`} className={levelStyle[stage.level].title}>
-                {stage.title}
-              </h3>
-              <p className="text-xs text-muted-foreground tabular-nums">{stage.period}</p>
-            </div>
-            <ol className="flex flex-col">
-              {stage.items.map((item, itemIndex) => (
-                <TimelineEntry
-                  key={`${item.company}-${item.period}`}
-                  item={item}
-                  level={stage.level}
-                  stageTitle={stage.title}
-                  initiativesLabel={initiativesLabel}
-                  open={stageIndex === 0 && itemIndex === 0}
-                />
-              ))}
-            </ol>
-          </section>
-        ))}
+        {stages.map((stage, stageIndex) => {
+          const next = stages[stageIndex + 1];
+          return (
+            <Fragment key={`${stage.level}-${stage.period}`}>
+              <section
+                aria-labelledby={`stage-${stageIndex}`}
+                style={levelVars(stage.level)}
+                className="grid grid-cols-1 gap-x-8 sm:grid-cols-[9.5rem_1fr]"
+              >
+                <div
+                  className={`relative pb-3 max-sm:pl-6 sm:sticky sm:top-6 sm:self-start sm:pb-0 ${mobileSpineLine}`}
+                >
+                  <h3 id={`stage-${stageIndex}`} className={levelStyle[stage.level].title}>
+                    {stage.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground tabular-nums">{stage.period}</p>
+                </div>
+                <ol className="flex flex-col">
+                  {stage.items.map((item, itemIndex) => (
+                    <TimelineEntry
+                      key={`${item.company}-${item.period}`}
+                      item={item}
+                      level={stage.level}
+                      stageTitle={stage.title}
+                      initiativesLabel={initiativesLabel}
+                      open={stageIndex === 0 && itemIndex === 0}
+                      fadeOut={!next && itemIndex === stage.items.length - 1}
+                    />
+                  ))}
+                </ol>
+              </section>
+              {next ? <Bridge from={stage.level} to={next.level} /> : null}
+            </Fragment>
+          );
+        })}
       </div>
 
       {personalProjects.length > 0 ? (

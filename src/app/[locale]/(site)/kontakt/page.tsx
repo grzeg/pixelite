@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 
 import { buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/i18n/metadata";
 import { cn } from "@/lib/utils";
@@ -20,11 +20,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-
-const cvHref: Record<Locale, string> = {
-  pl: "/cv/Grzegorz_Martowski_CV_Senior_FE_Developer_PL.pdf",
-  en: "/cv/Grzegorz_Martowski_CV_Senior_FE_Developer_EN.pdf",
-};
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -27,7 +27,6 @@ export type Dictionary = {
     responseTime: string;
     openTo: string;
     emailButton: string;
-    cvButton: string;
   };
   meta: {
     homeTitle: string;
@@ -74,7 +73,6 @@ const pl: Dictionary = {
     openTo:
       "Szukam zespołu produktowego, z którym zwiążę się na dłużej. Praca zdalna lub hybrydowa (Wrocław), B2B lub umowa o pracę. Dostępny od stycznia 2027 (do negocjacji).",
     emailButton: "Napisz e-mail",
-    cvButton: "Pobierz CV (PDF)",
   },
   meta: {
     homeTitle: "Pixelite",
@@ -126,7 +124,6 @@ const en: Dictionary = {
     openTo:
       "Looking for a product team I can commit to for the long term. Remote or hybrid (Wrocław), B2B contract or employment contract. Available from January 2027 (negotiable).",
     emailButton: "Send email",
-    cvButton: "Download CV (PDF)",
   },
   meta: {
     homeTitle: "Pixelite",
