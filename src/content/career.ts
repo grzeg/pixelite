@@ -81,7 +81,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Prowadzę code review, także dla osób spoza zespołu; przy bardzo dużych lub generowanych przez AI pull requestach wspieram się Claude Code.",
             "Pracuję z Claude Code i GitHub Copilot: daję agentom kontekst (zasady projektu, ograniczenia, granice komponentów), a zmiany od AI sprawdzam testami i code review.",
             "Planuję sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzam standardy kodowania w zespole i dokumentuję je w Confluence.",
-            "Wspieram nowych członków zespołu w onboardingu (ostatnio wprowadzałem nowego programistę).",
+            "Wspieram nowych członków zespołu w onboardingu (ostatnio wdrażałem do zespołu nowego programistę).",
           ],
           tags: [
             "Next.js",
@@ -113,8 +113,8 @@ const career: Record<Locale, CareerEntry[]> = {
           bullets: [
             "Utrzymywałem i rozbudowywałem frontend platformy rezerwacji wyjazdów wakacyjnych (współpraca z zewnętrznym silnikiem wyszukiwania): dynamiczne filtry (m.in. data, cena, miejsce wyjazdu) i integracja bezpiecznych płatności.",
             "Wdrażałem w zespole warianty testów A/B w Optimizely, definiowane przez Product Ownera; optymalizowałem wydajność frontendu.",
-            "Pair programming w pełnym wymiarze z drugim Senior Frontend Developerem przy budowie systemu dla dużego europejskiego touroperatora: każdą funkcjonalność znały dwie osoby.",
-            "Interfejs budowaliśmy na komponentach shadcn/ui (Radix UI), które dają część dostępności (obsługa klawiatury, ARIA).",
+            "Pair programming w pełnym wymiarze z drugim Senior Frontend Developerem przy budowie systemu dla dużego europejskiego operatora turystycznego: każdą funkcjonalność znały dwie osoby.",
+            "Interfejs budowaliśmy na komponentach shadcn/ui (Radix UI), które zapewniają część wsparcia dla dostępności (obsługa klawiatury, ARIA).",
             "Na co dzień pracowałem z asystentami AI: GitHub Copilot i Claude Code.",
           ],
           tags: [
@@ -142,7 +142,7 @@ const career: Record<Locale, CareerEntry[]> = {
           period: "04.2024 – 08.2025",
           bullets: [
             "Tworzyłem nowe funkcjonalności oraz rozbudowywałem i utrzymywałem aplikację w Next.js na rynek brytyjski, m.in. formularz zakupowy (checkout) do kroku płatności.",
-            "Wyeliminowałem alerty bezpieczeństwa Dependabota w ok. 50 repozytoriach klienta, także we wspólnych bibliotekach frontendowych (aktualizacje zależności, overrides, npm audit).",
+            "Zamknąłem wszystkie alerty bezpieczeństwa GitHub Dependabot o poziomie critical i high oraz większość pozostałych w ok. 50 repozytoriach klienta, także we wspólnych bibliotekach frontendowych (aktualizacje zależności, overrides, npm audit).",
           ],
           tags: [
             "Next.js",
@@ -239,7 +239,7 @@ const career: Record<Locale, CareerEntry[]> = {
                 "serwis łączący klientów ze specjalistami: klient opisuje zlecenie, a wykonawcy odpowiadają wycenami.",
               ],
             },
-            "Pracowałem nad migracją frontendu z jQuery do React.js oraz wdrażaniem nowych projektów graficznych w nowej architekturze mikroserwisowej (migracja z monolitu).",
+            "Pracowałem nad migracją frontendu platformy benefitowej z jQuery do React.js oraz wdrażaniem nowych projektów graficznych w nowej architekturze mikroserwisowej (migracja z monolitu).",
           ],
           tags: [
             "React",
@@ -261,7 +261,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Freelance Web Developer",
-          name: "freelance, strony dla mikrofirm, współpraca z grafikiem",
+          name: "freelance obok etatu, strony dla mikrofirm, współpraca z grafikiem",
           period: "06.2014 – 12.2018",
           bullets: [],
           tags: [
@@ -338,12 +338,12 @@ const career: Record<Locale, CareerEntry[]> = {
           period: "03.2026 – present",
           bullets: [
             "Own the codebase and technical decisions for SEO and CRO features; collaborate with the client and SEO/CRO specialists.",
-            "Plan sprints together with the client's Product Owner; introduce coding standards in the team and document them in Confluence.",
             "Migrated over 4,000 redirects from Akamai to Contentful (migration script written in Node.js with Claude Code), removing unused and duplicate entries.",
             "Implement monitoring (Datadog), A/B tests and feature flags (Optimizely) and user behavior tracking (Hotjar); run Core Web Vitals and accessibility audits in Lighthouse.",
             "Diagnose and fix production issues using Datadog.",
             "Conduct code reviews, including for people outside the team; for very large or AI-generated pull requests use Claude Code for support.",
             "Work with Claude Code and GitHub Copilot: give agents context (project rules, constraints, component boundaries) and check AI changes with tests and code review.",
+            "Plan sprints together with the client's Product Owner; introduce coding standards in the team and document them in Confluence.",
             "Support new team members in onboarding (most recently onboarded a new developer).",
           ],
           tags: [
@@ -376,8 +376,8 @@ const career: Record<Locale, CareerEntry[]> = {
           bullets: [
             "Maintained and extended the frontend of a holiday booking platform (integrated with an external search engine): dynamic filters (e.g. date, price, departure point) and secure payment integration.",
             "Implemented A/B test variants in Optimizely, defined by the Product Owner; optimized frontend performance.",
-            "Pair-programmed full time with another Senior Frontend Developer on a system for a large European tour operator: every feature was known to two people.",
-            "Built the UI on shadcn/ui components (Radix UI), which cover part of accessibility (keyboard support, ARIA).",
+            "Pair-programmed full time with another Senior Frontend Developer on a system for a large European travel operator: every feature was known to two people.",
+            "Built the UI on shadcn/ui components (Radix UI), which provide part of the accessibility support (keyboard support, ARIA).",
             "Worked daily with AI assistants: GitHub Copilot and Claude Code.",
           ],
           tags: [
@@ -405,7 +405,7 @@ const career: Record<Locale, CareerEntry[]> = {
           period: "04.2024 – 08.2025",
           bullets: [
             "Built new features and extended and maintained a Next.js application for the UK market, including checkout up to the payment step.",
-            "Resolved security alerts from GitHub Dependabot reports across ~50 client repositories, including shared frontend libraries, through dependency upgrades, overrides and npm audit.",
+            "Closed all critical and high GitHub Dependabot alerts and most of the lower-severity ones across ~50 client repositories, including shared frontend libraries, through dependency upgrades, overrides and npm audit.",
           ],
           tags: [
             "Next.js",
@@ -502,7 +502,7 @@ const career: Record<Locale, CareerEntry[]> = {
                 "a marketplace connecting customers with local specialists: a customer describes a job and contractors reply with quotes.",
               ],
             },
-            "Worked on migrating the frontend from jQuery to React.js and implementing new designs within a new microservice architecture (migration from a monolith).",
+            "Worked on migrating the frontend of the benefits platform from jQuery to React.js and implementing new designs within a new microservice architecture (migration from a monolith).",
           ],
           tags: [
             "React",
@@ -524,7 +524,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Freelance Web Developer",
-          name: "freelance, websites for micro-businesses, working with a designer",
+          name: "freelance alongside a full-time job, websites for micro-businesses, working with a designer",
           period: "06.2014 – 12.2018",
           bullets: [],
           tags: [
@@ -651,12 +651,12 @@ const education: Record<Locale, Education> = {
     degrees: [
       {
         degree: "Teleinformatyka (mgr inż.)",
-        years: "2007–2012",
+        years: "2007 – 2012",
         note: "Wydział Informatyki i Telekomunikacji (dawniej Wydział Elektroniki)",
       },
       {
         degree: "Zarządzanie (licencjat)",
-        years: "2010–2013",
+        years: "2010 – 2013",
         note: "Wydział Zarządzania (dawniej Wydział Informatyki i Zarządzania)",
       },
     ],
@@ -666,12 +666,12 @@ const education: Record<Locale, Education> = {
     degrees: [
       {
         degree: "Teleinformatics (MEng)",
-        years: "2007–2012",
+        years: "2007 – 2012",
         note: "Faculty of Information and Communication Technology (formerly Faculty of Electronics)",
       },
       {
         degree: "Management (Bachelor's degree)",
-        years: "2010–2013",
+        years: "2010 – 2013",
         note: "Faculty of Management (formerly Faculty of Computer Science and Management)",
       },
     ],
