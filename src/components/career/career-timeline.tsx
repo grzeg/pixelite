@@ -1,4 +1,4 @@
-import { Apple, ChevronRight } from "lucide-react";
+import { Apple, ChevronRight, ExternalLink } from "lucide-react";
 import { Fragment, type CSSProperties } from "react";
 import { siClaudecode, siJetbrains } from "simple-icons";
 
@@ -303,7 +303,20 @@ export function CareerTimeline({
           {personalProjects.map((project) => (
             <div key={project.title}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                <span className="text-sm font-medium">{project.title}</span>
+                <span className="flex flex-wrap items-baseline gap-x-3">
+                  <span className="text-sm font-medium">{project.title}</span>
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-sm text-xs text-primary underline-offset-2 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      GitHub
+                      <ExternalLink aria-hidden="true" className="size-3" />
+                    </a>
+                  ) : null}
+                </span>
                 <span className="text-xs text-muted-foreground tabular-nums">{project.period}</span>
               </div>
               <BulletList items={project.bullets} />

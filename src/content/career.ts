@@ -28,6 +28,8 @@ export type PersonalProject = {
   period: string;
   bullets: string[];
   tags: string[];
+  /** Source repository, rendered as a link next to the title. */
+  repoUrl?: string;
 };
 
 export type Education = {
@@ -580,11 +582,11 @@ const personalProjects: Record<Locale, PersonalProject[]> = {
     {
       title: "Bella Mąka (bellamaka.pl)",
       period: "09.2026",
+      repoUrl: "https://github.com/grzeg/bella-maka",
       bullets: [
         "Dwujęzyczna (PL/EN) strona lokalnej pizzerii, zbudowana z użyciem Claude Code.",
         "Kilka agentów Claude Code pracowało równolegle w Herdr. Zasady projektu dla agentów są w AGENTS.md i CLAUDE.md, a zmiany od AI pilnują testy (Vitest, Playwright), hooki i CI.",
         "Lighthouse: ok. 100 pkt w każdej kategorii, także w dostępności.",
-        "Kod: github.com/grzeg/bella-maka",
       ],
       tags: [
         "Next.js",
@@ -605,11 +607,11 @@ const personalProjects: Record<Locale, PersonalProject[]> = {
     {
       title: "Bella Mąka (bellamaka.pl)",
       period: "09.2026",
+      repoUrl: "https://github.com/grzeg/bella-maka",
       bullets: [
         "Bilingual (PL/EN) website for a local pizzeria, built with Claude Code.",
         "Ran several Claude Code agents in parallel in Herdr. Project rules for agents live in AGENTS.md and CLAUDE.md; tests (Vitest, Playwright), hooks and CI guard AI changes.",
         "Lighthouse: about 100 in every category, accessibility included.",
-        "Code: github.com/grzeg/bella-maka",
       ],
       tags: [
         "Next.js",

@@ -40,5 +40,9 @@ export const Default: Story = {
     await expect(canvas.getByRole("heading", { name: "Senior Frontend Developer" })).toBeVisible();
     await expect(canvas.getByRole("heading", { name: "Junior Web Developer" })).toBeVisible();
     await expect(canvas.getByRole("heading", { name: "Personal projects" })).toBeVisible();
+    await expect(canvas.getByRole("link", { name: "GitHub" })).toHaveAttribute(
+      "href",
+      "https://github.com/grzeg/bella-maka",
+    );
   },
 };
