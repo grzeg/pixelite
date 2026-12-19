@@ -75,11 +75,11 @@ const career: Record<Locale, CareerEntry[]> = {
           period: "03.2026 – obecnie",
           bullets: [
             "Odpowiadam za kod oraz decyzje techniczne w obszarze funkcjonalności SEO i CRO. Współpracuję z klientem i specjalistami SEO/CRO.",
-            "Przeprowadziłem migrację ponad 4000 przekierowań z Akamai do Contentful (skrypt migracyjny w Node.js przygotowany w Claude Code), usuwając nieużywane i zduplikowane wpisy.",
+            "Przeprowadziłem migrację ponad 4000 przekierowań z Akamai do Contentful, rynek po rynku (od najmniejszego do największego): ruch z wyszukiwarki utrzymany, bez błędów 404. Napisałem skrypty w Node.js (migracja, raport dla PM-a, weryfikacja wyniku); skrypt migracji usuwał też nieużywane i zduplikowane wpisy. Claude Code pomógł mi go przygotować oraz zrozumieć komponent Redirect i architekturę przekierowań w systemie.",
             "Wdrażam monitoring (Datadog), testy A/B i feature flags (Optimizely) oraz śledzenie zachowań użytkowników (Hotjar); przeprowadzam audyty Core Web Vitals i dostępności w Lighthouse.",
             "Diagnozuję i naprawiam błędy z produkcji, korzystając z Datadog.",
             "Prowadzę code review, także dla osób spoza zespołu; przy bardzo dużych lub generowanych przez AI pull requestach wspieram się Claude Code.",
-            "Pracuję z Claude Code i GitHub Copilot: daję agentom kontekst (zasady projektu, ograniczenia, granice komponentów), a zmiany od AI sprawdzam testami i code review.",
+            "Pracuję z Claude Code i GitHub Copilot w pełnym wymiarze godzin: nie tylko przy kodzie, ale też przy dokumentacji, code review, planowaniu funkcjonalności i rekonesansie technologii i architektury (np. przy migracji z Akamai). Daję agentom kontekst (AGENTS.md i CLAUDE.md z zasadami projektu, ograniczenia, granice komponentów). Nie zlecam AI mergowania: zmiany przeglądam sam, przed mergem deleguję przegląd agentowi-reviewerowi i akceptuję je krok po kroku, sprawdzając testami i code review.",
             "Planuję sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzam standardy kodowania w zespole i dokumentuję je w Confluence.",
             "Wspieram nowych członków zespołu w onboardingu (ostatnio wdrażałem do zespołu nowego programistę).",
           ],
@@ -115,7 +115,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Wdrażałem w zespole warianty testów A/B w Optimizely, definiowane przez Product Ownera; optymalizowałem wydajność frontendu.",
             "Pair programming w pełnym wymiarze z drugim Senior Frontend Developerem przy budowie systemu dla dużego europejskiego operatora turystycznego: każdą funkcjonalność znały dwie osoby.",
             "Interfejs budowaliśmy na komponentach shadcn/ui (Radix UI), które zapewniają część wsparcia dla dostępności (obsługa klawiatury, ARIA).",
-            "Na co dzień pracowałem z asystentami AI: GitHub Copilot i Claude Code.",
+            "W pełnym wymiarze godzin pracowałem z Claude Code i GitHub Copilot: nie tylko przy kodzie, ale też przy dokumentacji, code review i planowaniu nowych funkcjonalności.",
           ],
           tags: [
             "Next.js",
@@ -205,7 +205,7 @@ const career: Record<Locale, CareerEntry[]> = {
           name: "biblioteka płatności (PCI)",
           period: "01.2019 – 01.2022",
           bullets: [
-            "W dwuosobowym zespole współtworzyłem bibliotekę do obsługi płatności kartą (3D Secure, Apple Pay, Visa Checkout), niezależną od frameworka, z bezpiecznym przechowywaniem danych między domenami (Publish-Subscribe, postMessage, iframe). Odpowiadałem za Apple Pay, Visa Checkout i montowanie pól płatności na stronie. Po roku wdrożyliśmy TypeScript.",
+            "W dwuosobowym zespole współtworzyłem bibliotekę JS do obsługi płatności kartą (pod PCI DSS 3.2.1), niezależną od frameworka: pola płatnicze wstrzykiwane w iframe z serwera spełniającego PCI, 3D Secure (w związku z nadchodzącym PSD2/SCA), Apple Pay i Visa Checkout, z bezpiecznym przekazywaniem danych między domenami (Publish-Subscribe, postMessage). Odpowiadałem za Apple Pay, Visa Checkout, montowanie pól płatności na stronie i dokumentację. Po roku wdrożyliśmy TypeScript. Biblioteka była używana przez kilka lat (co najmniej 3 poprawione wersje) i przeszła audyt zewnętrznej firmy zatrudnionej przez klienta.",
           ],
           tags: ["TypeScript", "3D Secure", "Apple Pay", "postMessage", "iframe"],
         },
@@ -338,11 +338,11 @@ const career: Record<Locale, CareerEntry[]> = {
           period: "03.2026 – present",
           bullets: [
             "Own the codebase and technical decisions for SEO and CRO features; collaborate with the client and SEO/CRO specialists.",
-            "Migrated over 4,000 redirects from Akamai to Contentful (migration script written in Node.js with Claude Code), removing unused and duplicate entries.",
+            "Migrated over 4,000 redirects from Akamai to Contentful, market by market (smallest to largest): search traffic held, no 404s. Wrote Node.js scripts (migration, report for the PM, result verification); the migration script also removed unused and duplicate entries. Claude Code helped me prepare it and understand the Redirect component and the redirect architecture of the system.",
             "Implement monitoring (Datadog), A/B tests and feature flags (Optimizely) and user behavior tracking (Hotjar); run Core Web Vitals and accessibility audits in Lighthouse.",
             "Diagnose and fix production issues using Datadog.",
             "Conduct code reviews, including for people outside the team; for very large or AI-generated pull requests use Claude Code for support.",
-            "Work with Claude Code and GitHub Copilot: give agents context (project rules, constraints, component boundaries) and check AI changes with tests and code review.",
+            "Work with Claude Code and GitHub Copilot full time: not only on code but also on documentation, code review, feature planning and technology and architecture reconnaissance (e.g. for the Akamai migration). Give agents context (AGENTS.md and CLAUDE.md with project rules, constraints, component boundaries). I don't let AI merge: I review changes myself, delegate a review to a reviewer agent before merging and accept changes step by step, checking with tests and code review.",
             "Plan sprints together with the client's Product Owner; introduce coding standards in the team and document them in Confluence.",
             "Support new team members in onboarding (most recently onboarded a new developer).",
           ],
@@ -378,7 +378,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Implemented A/B test variants in Optimizely, defined by the Product Owner; optimized frontend performance.",
             "Pair-programmed full time with another Senior Frontend Developer on a system for a large European travel operator: every feature was known to two people.",
             "Built the UI on shadcn/ui components (Radix UI), which provide part of the accessibility support (keyboard support, ARIA).",
-            "Worked daily with AI assistants: GitHub Copilot and Claude Code.",
+            "Worked full time with Claude Code and GitHub Copilot: not only on code but also on documentation, code review and planning new features.",
           ],
           tags: [
             "Next.js",
@@ -468,7 +468,7 @@ const career: Record<Locale, CareerEntry[]> = {
           name: "payments library (PCI)",
           period: "01.2019 – 01.2022",
           bullets: [
-            "In a two-person team, co-built a framework-agnostic library for card payments (3D Secure, Apple Pay, Visa Checkout), with secure cross-domain data storage (Publish-Subscribe, postMessage, iframe). Responsible for Apple Pay, Visa Checkout and mounting the payment fields on the page. We introduced TypeScript after a year.",
+            "In a two-person team, co-built a framework-agnostic JS library for card payments (under PCI DSS 3.2.1): payment fields injected in an iframe served from a PCI-compliant server, 3D Secure (ahead of PSD2/SCA), Apple Pay and Visa Checkout, with secure cross-domain data passing (Publish-Subscribe, postMessage). Responsible for Apple Pay, Visa Checkout, mounting the payment fields on the page and documentation. We introduced TypeScript after a year. The library was used for several years (at least 3 revised versions) and passed an audit by an external firm hired by the client.",
           ],
           tags: ["TypeScript", "3D Secure", "Apple Pay", "postMessage", "iframe"],
         },
@@ -599,8 +599,8 @@ const personalProjects: Record<Locale, PersonalProject[]> = {
       period: "09.2026",
       repoUrl: "https://github.com/grzeg/bella-maka",
       bullets: [
-        "Dwujęzyczna (PL/EN) strona lokalnej pizzerii, zbudowana z użyciem Claude Code.",
-        "Kilka agentów Claude Code pracowało równolegle w Herdr. Zasady projektu dla agentów są w AGENTS.md i CLAUDE.md, a zmiany od AI pilnują testy (Vitest, Playwright), hooki i CI.",
+        "Dwujęzyczna (PL/EN) strona lokalnej pizzerii, zbudowana z użyciem Claude Code. Wygląd strony opisałem sam, projekt graficzny przygotował Claude Code.",
+        "Kilka agentów Claude Code pracowało równolegle w Herdr, z różnymi dostawcami AI (Claude, DeepSeek). Używałem tu własnych skilli i skilli Anthropic oraz MCP (Context7, Exa, Vercel). Zasady projektu dla agentów są w AGENTS.md i CLAUDE.md, a zmiany od AI pilnują testy (Vitest, Playwright), hooki i CI.",
         "Lighthouse: ok. 100 pkt w każdej kategorii, także w dostępności.",
       ],
       tags: [
@@ -624,8 +624,8 @@ const personalProjects: Record<Locale, PersonalProject[]> = {
       period: "09.2026",
       repoUrl: "https://github.com/grzeg/bella-maka",
       bullets: [
-        "Bilingual (PL/EN) website for a local pizzeria, built with Claude Code.",
-        "Ran several Claude Code agents in parallel in Herdr. Project rules for agents live in AGENTS.md and CLAUDE.md; tests (Vitest, Playwright), hooks and CI guard AI changes.",
+        "Bilingual (PL/EN) website for a local pizzeria, built with Claude Code. I described the look myself; Claude Code prepared the visual design.",
+        "Ran several Claude Code agents in parallel in Herdr, with different AI providers (Claude, DeepSeek). Used my own skills and Anthropic's, plus MCP servers (Context7, Exa, Vercel). Project rules for agents live in AGENTS.md and CLAUDE.md; tests (Vitest, Playwright), hooks and CI guard AI changes.",
         "Lighthouse: about 100 in every category, accessibility included.",
       ],
       tags: [
@@ -719,6 +719,10 @@ const certifications: Record<Locale, Certification[]> = {
       name: "Professional Scrum Master I (PSM I)",
       date: "10.2016",
     },
+    {
+      name: "Kurs 10xdevs (3. edycja): część Builder, bez certyfikatu",
+      date: "09.2026",
+    },
   ],
   en: [
     {
@@ -728,6 +732,10 @@ const certifications: Record<Locale, Certification[]> = {
     {
       name: "Professional Scrum Master I (PSM I)",
       date: "10.2016",
+    },
+    {
+      name: "10xdevs course (3rd edition): Builder part, no certificate",
+      date: "09.2026",
     },
   ],
 };
