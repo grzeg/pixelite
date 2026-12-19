@@ -229,7 +229,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Frontend Developer",
-          name: "platforma benefitów pracowniczych",
+          name: "platformy webowe",
           period: "10.2014 – 12.2018",
           bullets: [
             {
@@ -493,7 +493,7 @@ const career: Record<Locale, CareerEntry[]> = {
       projects: [
         {
           role: "Frontend Developer",
-          name: "employee benefits platform",
+          name: "web platforms",
           period: "10.2014 – 12.2018",
           bullets: [
             {
