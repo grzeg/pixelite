@@ -82,7 +82,6 @@ const career: Record<Locale, CareerEntry[]> = {
             "Pracuję z Claude Code i GitHub Copilot: daję agentom kontekst (zasady projektu, ograniczenia, granice komponentów), a zmiany od AI sprawdzam testami i code review.",
             "Planuję sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzam standardy kodowania w zespole i dokumentuję je w Confluence.",
             "Wspieram nowych członków zespołu w onboardingu (ostatnio wprowadzałem nowego programistę).",
-            "Stosowałem w swoim kodzie zasady DRY i SOLID.",
           ],
           tags: [
             "Next.js",
@@ -241,7 +240,6 @@ const career: Record<Locale, CareerEntry[]> = {
               ],
             },
             "Pracowałem nad migracją frontendu z jQuery do React.js oraz wdrażaniem nowych projektów graficznych w nowej architekturze mikroserwisowej (migracja z monolitu).",
-            "Stosowałem w swoim kodzie zasady DRY i SOLID.",
           ],
           tags: [
             "React",
