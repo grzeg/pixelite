@@ -720,7 +720,7 @@ const certifications: Record<Locale, Certification[]> = {
       date: "10.2016",
     },
     {
-      name: "Kurs 10xdevs (3. edycja): część Builder, bez certyfikatu",
+      name: "Kurs 10xdevs (3. edycja): część Builder",
       date: "09.2026",
     },
   ],
@@ -734,7 +734,7 @@ const certifications: Record<Locale, Certification[]> = {
       date: "10.2016",
     },
     {
-      name: "10xdevs course (3rd edition): Builder part, no certificate",
+      name: "10xdevs course (3rd edition): Builder part",
       date: "09.2026",
     },
   ],
