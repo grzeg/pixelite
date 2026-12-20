@@ -6,7 +6,7 @@ import { pageMetadata } from "@/i18n/metadata";
 import { client, isSanityConfigured } from "@/sanity/client";
 import { POSTS_QUERY } from "@/sanity/queries";
 import { CategoryFilter } from "@/components/blog/category-filter";
-import { PostRow, type PostRowData } from "@/components/blog/post-row";
+import { PostCard, type PostCardData } from "@/components/blog/post-card";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -36,25 +36,26 @@ export default async function BlogPage({
   const dict = getDictionary(locale);
 
   const posts = isSanityConfigured
-    ? await client.fetch<PostRowData[]>(POSTS_QUERY, { language: locale }).catch(() => [])
+    ? await client.fetch<PostCardData[]>(POSTS_QUERY, { language: locale }).catch(() => [])
     : [];
 
   // Filter options come from categories actually used by posts in this locale,
   // so adding a category in Studio is enough — no code change.
-  const categories = [...new Set(posts.flatMap((post) => post.categories ?? []))].sort((a, b) =>
-    a.localeCompare(b, dateLocale[locale]),
-  );
+  const counts = new Map<string, number>();
+  for (const post of posts) {
+    for (const name of post.categories ?? []) counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const categories = [...counts]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => a.name.localeCompare(b.name, dateLocale[locale]));
   const { category } = await searchParams;
   const requested = Array.isArray(category) ? category[0] : category;
-  const active = requested && categories.includes(requested) ? requested : null;
+  const active = requested && counts.has(requested) ? requested : null;
   const visible = active ? posts.filter((post) => post.categories?.includes(active)) : posts;
 
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-2xl font-medium">{dict.blog.title}</h1>
-        <p className="mt-2 text-muted-foreground">{dict.blog.intro}</p>
-      </div>
+      <h1 className="text-3xl font-semibold sm:text-4xl">{dict.blog.title}</h1>
 
       {categories.length > 0 ? (
         <CategoryFilter
@@ -62,6 +63,7 @@ export default async function BlogPage({
           allLabel={dict.blog.allCategories}
           basePath={`/${locale}/blog`}
           categories={categories}
+          totalCount={posts.length}
           active={active}
         />
       ) : null}
@@ -71,17 +73,19 @@ export default async function BlogPage({
           {dict.blog.comingSoon}
         </div>
       ) : (
-        <div>
-          {visible.map((post) => (
-            <PostRow
+        <div className="grid gap-6 md:grid-cols-2">
+          {visible.map((post, index) => (
+            <PostCard
               key={post._id}
               post={post}
               href={`/${locale}/blog/${post.slug.current}`}
               dateLocale={dateLocale[locale]}
               readLabel={dict.blog.readPost}
+              minReadLabel={dict.blog.minRead}
+              featured={index === 0}
+              featuredLabel={active ? undefined : dict.blog.latest}
             />
           ))}
-          <div className="border-t-2 border-brand-charcoal" />
         </div>
       )}
     </div>

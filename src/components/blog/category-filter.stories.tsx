@@ -10,7 +10,12 @@ const meta = {
     label: "Kategorie",
     allLabel: "Wszystkie",
     basePath: "/pl/blog",
-    categories: ["AI", "React", "Lifestyle"],
+    categories: [
+      { name: "AI", count: 2 },
+      { name: "React", count: 3 },
+      { name: "Lifestyle", count: 1 },
+    ],
+    totalCount: 6,
     active: null,
   },
 } satisfies Meta<typeof CategoryFilter>;
@@ -20,7 +25,7 @@ type Story = StoryObj<typeof meta>;
 
 export const AllSelected: Story = {
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "Wszystkie" })).toHaveAttribute(
+    await expect(canvas.getByRole("link", { name: /Wszystkie/ })).toHaveAttribute(
       "aria-current",
       "page",
     );
@@ -30,11 +35,11 @@ export const AllSelected: Story = {
 export const CategorySelected: Story = {
   args: { active: "React" },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "React" })).toHaveAttribute(
+    await expect(canvas.getByRole("link", { name: /React/ })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    await expect(canvas.getByRole("link", { name: "AI" })).toHaveAttribute(
+    await expect(canvas.getByRole("link", { name: /AI/ })).toHaveAttribute(
       "href",
       "/pl/blog?category=AI",
     );

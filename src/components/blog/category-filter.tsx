@@ -6,7 +6,8 @@ type CategoryFilterProps = {
   label: string;
   allLabel: string;
   basePath: string;
-  categories: string[];
+  categories: { name: string; count: number }[];
+  totalCount: number;
   active: string | null;
 };
 
@@ -25,6 +26,7 @@ export function CategoryFilter({
   allLabel,
   basePath,
   categories,
+  totalCount,
   active,
 }: CategoryFilterProps) {
   return (
@@ -37,16 +39,18 @@ export function CategoryFilter({
             className={chipClass(active === null)}
           >
             {allLabel}
+            <span className="ml-2 tabular-nums opacity-70">{totalCount}</span>
           </Link>
         </li>
-        {categories.map((category) => (
-          <li key={category}>
+        {categories.map(({ name, count }) => (
+          <li key={name}>
             <Link
-              href={`${basePath}?category=${encodeURIComponent(category)}`}
-              aria-current={active === category ? "page" : undefined}
-              className={chipClass(active === category)}
+              href={`${basePath}?category=${encodeURIComponent(name)}`}
+              aria-current={active === name ? "page" : undefined}
+              className={chipClass(active === name)}
             >
-              {category}
+              {name}
+              <span className="ml-2 tabular-nums opacity-70">{count}</span>
             </Link>
           </li>
         ))}
