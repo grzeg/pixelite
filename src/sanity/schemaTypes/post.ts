@@ -63,7 +63,9 @@ export const post = defineType({
     defineField({
       name: "publishedAt",
       title: "Data publikacji",
+      description: "Pokazywana na liście i we wpisie. Gdy pusta, używana jest data utworzenia.",
       type: "datetime",
+      initialValue: () => new Date().toISOString(),
     }),
     defineField({
       name: "body",

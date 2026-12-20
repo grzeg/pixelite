@@ -34,7 +34,7 @@ export default async function SiteLayout({
 
       <SiteHeader locale={locale} dict={dict} />
 
-      <main className="relative z-10 mx-auto w-full max-w-3xl px-6 py-24 sm:py-28">
+      <main className="relative z-10 mx-auto w-full max-w-5xl px-6 py-24 sm:py-28">
         <ContentWindowBold>{children}</ContentWindowBold>
       </main>
 

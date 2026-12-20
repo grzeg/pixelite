@@ -17,11 +17,12 @@ export type Dictionary = {
   };
   blog: {
     title: string;
-    intro: string;
     comingSoon: string;
     filterLabel: string;
     allCategories: string;
     readPost: string;
+    minRead: string;
+    latest: string;
   };
   kontakt: {
     title: string;
@@ -65,11 +66,12 @@ const pl: Dictionary = {
   },
   blog: {
     title: "Blog",
-    intro: "Notatki techniczne — dla ludzi, którzy budują podobne rzeczy.",
     comingSoon: "Nowe wpisy już wkrótce — wpadnij tu ponownie za jakiś czas.",
     filterLabel: "Kategorie",
     allCategories: "Wszystkie",
     readPost: "Czytaj wpis",
+    minRead: "min czytania",
+    latest: "Najnowszy wpis",
   },
   kontakt: {
     title: "Kontakt",
@@ -119,11 +121,12 @@ const en: Dictionary = {
   },
   blog: {
     title: "Blog",
-    intro: "Technical notes — for people building similar things.",
     comingSoon: "New posts coming soon — check back later.",
     filterLabel: "Categories",
     allCategories: "All",
     readPost: "Read post",
+    minRead: "min read",
+    latest: "Latest post",
   },
   kontakt: {
     title: "Contact",

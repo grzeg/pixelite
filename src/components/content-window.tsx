@@ -2,6 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
+import { cn } from "cn";
+
 function fileLabel(pathname: string) {
   const segment = pathname.split("/").filter(Boolean).pop() ?? "index";
   return `~/pixelite/${segment}.tsx`;
@@ -23,8 +25,16 @@ export function ContentWindowSubtle({ children }: { children: React.ReactNode })
 export function ContentWindowBold({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
+  // The blog index uses the full window width; every other page keeps the narrow one.
+  const wide = /^\/(pl|en)\/blog\/?$/.test(pathname);
+
   return (
-    <div className="overflow-hidden rounded-2xl bg-background shadow-2xl ring-1 ring-foreground/10">
+    <div
+      className={cn(
+        "mx-auto overflow-hidden rounded-2xl bg-background shadow-2xl ring-1 ring-foreground/10",
+        !wide && "max-w-3xl",
+      )}
+    >
       <div className="flex items-center gap-3 bg-brand-charcoal px-4 py-3">
         <div className="flex gap-1.5">
           <span className="size-3 rounded-full bg-[#ff5f56]" />
