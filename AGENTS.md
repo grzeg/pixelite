@@ -81,6 +81,10 @@ E2e (black box, real build+start): [playwright.config.ts](playwright.config.ts),
 - Descriptions always start with the business problem, not the tech stack.
 - Do not invent outcome metrics/numbers — if the user does not provide them, keep the field qualitative or mark it as a TODO for the user to fill in.
 
+## Source of truth for CV facts
+
+The CV facts in `src/content/career.ts` (roles, dates, project names, courses, education, availability) come from seevee: `construct/apps/seevee/data/` (`entries.json`, `profile.json`). If something changed there, update it here too, in both languages. Do not change a CV fact only here; change it in seevee first. The same facts live in the `README.md` of the `grzeg` profile repository, so keep project names identical in all three places.
+
 ## Code conventions
 
 - Server components by default (App Router); `"use client"` only when interactivity is needed.
