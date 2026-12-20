@@ -1,14 +1,12 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { isLocale } from "@/i18n/config";
+import { isLocale, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/i18n/metadata";
 import { client, isSanityConfigured } from "@/sanity/client";
 import { POSTS_QUERY } from "@/sanity/queries";
-import Image from "next/image";
-import type { SanityImageSource } from "@sanity/image-url";
-import { urlForImage } from "@/sanity/image";
+import { CategoryFilter } from "@/components/blog/category-filter";
+import { PostRow, type PostRowData } from "@/components/blog/post-row";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -22,16 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-type PostListItem = {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  excerpt?: string;
-  publishedAt?: string;
-  mainImage?: SanityImageSource & { alt?: string };
-};
+const dateLocale: Record<Locale, string> = { pl: "pl-PL", en: "en-US" };
 
-export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function BlogPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ category?: string | string[] }>;
+}) {
   const { locale } = await params;
   if (!isLocale(locale)) {
     notFound();
@@ -39,8 +36,18 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
   const dict = getDictionary(locale);
 
   const posts = isSanityConfigured
-    ? await client.fetch<PostListItem[]>(POSTS_QUERY, { language: locale }).catch(() => [])
+    ? await client.fetch<PostRowData[]>(POSTS_QUERY, { language: locale }).catch(() => [])
     : [];
+
+  // Filter options come from categories actually used by posts in this locale,
+  // so adding a category in Studio is enough — no code change.
+  const categories = [...new Set(posts.flatMap((post) => post.categories ?? []))].sort((a, b) =>
+    a.localeCompare(b, dateLocale[locale]),
+  );
+  const { category } = await searchParams;
+  const requested = Array.isArray(category) ? category[0] : category;
+  const active = requested && categories.includes(requested) ? requested : null;
+  const visible = active ? posts.filter((post) => post.categories?.includes(active)) : posts;
 
   return (
     <div className="flex flex-col gap-8">
@@ -49,37 +56,33 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
         <p className="mt-2 text-muted-foreground">{dict.blog.intro}</p>
       </div>
 
+      {categories.length > 0 ? (
+        <CategoryFilter
+          label={dict.blog.filterLabel}
+          allLabel={dict.blog.allCategories}
+          basePath={`/${locale}/blog`}
+          categories={categories}
+          active={active}
+        />
+      ) : null}
+
       {posts.length === 0 ? (
         <div className="rounded-lg border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
           {dict.blog.comingSoon}
         </div>
       ) : (
-        <ul className="flex flex-col gap-6">
-          {posts.map((post) => (
-            <li key={post._id}>
-              <Link
-                href={`/${locale}/blog/${post.slug.current}`}
-                className="flex flex-col gap-4 sm:flex-row"
-              >
-                {post.mainImage ? (
-                  <Image
-                    src={urlForImage(post.mainImage).width(320).height(180).url()}
-                    alt={post.mainImage.alt ?? ""}
-                    width={320}
-                    height={180}
-                    className="h-auto w-full rounded-md object-cover sm:w-40"
-                  />
-                ) : null}
-                <div>
-                  <h2 className="font-medium hover:underline">{post.title}</h2>
-                  {post.excerpt ? (
-                    <p className="text-sm text-muted-foreground">{post.excerpt}</p>
-                  ) : null}
-                </div>
-              </Link>
-            </li>
+        <div>
+          {visible.map((post) => (
+            <PostRow
+              key={post._id}
+              post={post}
+              href={`/${locale}/blog/${post.slug.current}`}
+              dateLocale={dateLocale[locale]}
+              readLabel={dict.blog.readPost}
+            />
           ))}
-        </ul>
+          <div className="border-t-2 border-brand-charcoal" />
+        </div>
       )}
     </div>
   );

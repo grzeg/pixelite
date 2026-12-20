@@ -52,6 +52,15 @@ export const post = defineType({
       rows: 3,
     }),
     defineField({
+      name: "categories",
+      title: "Kategorie",
+      description:
+        "Np. AI, React, Lifestyle. Wpisz nową nazwę, żeby dodać kategorię — filtr na blogu powstaje z użytych nazw.",
+      type: "array",
+      of: [{ type: "string" }],
+      options: { layout: "tags" },
+    }),
+    defineField({
       name: "publishedAt",
       title: "Data publikacji",
       type: "datetime",
