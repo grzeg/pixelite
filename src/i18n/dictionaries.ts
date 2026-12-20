@@ -19,6 +19,9 @@ export type Dictionary = {
     title: string;
     intro: string;
     comingSoon: string;
+    filterLabel: string;
+    allCategories: string;
+    readPost: string;
   };
   kontakt: {
     title: string;
@@ -64,6 +67,9 @@ const pl: Dictionary = {
     title: "Blog",
     intro: "Notatki techniczne — dla ludzi, którzy budują podobne rzeczy.",
     comingSoon: "Nowe wpisy już wkrótce — wpadnij tu ponownie za jakiś czas.",
+    filterLabel: "Kategorie",
+    allCategories: "Wszystkie",
+    readPost: "Czytaj wpis",
   },
   kontakt: {
     title: "Kontakt",
@@ -115,6 +121,9 @@ const en: Dictionary = {
     title: "Blog",
     intro: "Technical notes — for people building similar things.",
     comingSoon: "New posts coming soon — check back later.",
+    filterLabel: "Categories",
+    allCategories: "All",
+    readPost: "Read post",
   },
   kontakt: {
     title: "Contact",
