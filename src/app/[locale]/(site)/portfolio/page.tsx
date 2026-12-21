@@ -44,6 +44,17 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
 
       <div>
         <h2 className="mb-4 text-sm font-medium tracking-wide text-muted-foreground uppercase">
+          {dict.portfolio.aboutLabel}
+        </h2>
+        <div className="flex max-w-2xl flex-col gap-4">
+          {dict.portfolio.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 className="mb-4 text-sm font-medium tracking-wide text-muted-foreground uppercase">
           {dict.portfolio.experienceLabel}
         </h2>
         <CareerTimeline
