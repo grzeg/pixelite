@@ -8,7 +8,7 @@ export type Dictionary = {
   portfolio: {
     title: string;
     aboutLabel: string;
-    about: string[];
+    about: (string | { before: string; link: string; after: string })[];
     experienceLabel: string;
     educationLabel: string;
     languagesLabel: string;
@@ -60,11 +60,15 @@ const pl: Dictionary = {
     title: "Portfolio",
     aboutLabel: "O mnie",
     about: [
-      "Senior Frontend Developer z ponad 14-letnim stażem, z czego ponad 9 lat w React. Pracowałem w firmach różnej wielkości: od startupów i software house'ów po korporacje, miałem też epizod z freelancingiem. W ostatnich latach skupiam się na e-commerce (branża nikotynowa, turystyka): SEO/CRO, Core Web Vitals, testy A/B w Optimizely i bezpieczne płatności. Od 2019 w Xebii (wcześniej PGS Software).",
-      "Cenię pracę w zgranym zespole bardziej niż same technologie. Mam opinię solidnego, spokojnego, dokładnego i koncyliacyjnego developera, który cierpliwie tłumaczy. Pomagam innym się rozwijać przez code review, onboarding i wewnętrzną gildię React.js, którą moderuję (15–30+ uczestników). Najbardziej lubię migracje legacy code do nowoczesnych rozwiązań, im cięższy przypadek, tym lepiej. W Avrze widok po widoku przenosiłem platformę ze spaghetti code w jQuery i CSS opartego na sprite'ach do widoków SPA w React. Ostatnio: ponad 4000 przekierowań z Akamai do Contentful.",
-      "Codziennie korzystam z AI (Claude Code, GitHub Copilot) przy implementacji, testach, code review i dokumentacji. Kod od agentów kontroluję zasadami projektu, hookami, testami i CI, ale ostatnie słowo należy do mnie: sam przeglądam zmiany i klikam merge.",
+      "Senior Frontend Developer z ponad 14-letnim stażem, z czego ponad 9 lat w React. Pracowałem w firmach różnej wielkości: od startupów i software house'ów po korporacje, miałem też epizod z freelancingiem. W ostatnich latach pracowałem głównie z branżą e-commerce (vape, turystyka): SEO/CRO, Core Web Vitals i testy A/B w Optimizely. Od 2019 w Xebii (dawniej PGS Software).",
+      "Cenię pracę w zgranym zespole bardziej niż same technologie. Mam opinię solidnego, spokojnego, dokładnego i koncyliacyjnego developera, który potrafi wyjaśniać trudne tematy. Dzielę się wiedzą: zajmowałem się mentoringiem i wdrażaniem nowych osób w projektach, a dziś moderuję wewnętrzną gildię React.js (15–30+ uczestników). Mam doświadczenie w migracjach legacy code do nowoczesnych rozwiązań.",
+      {
+        before:
+          "Na co dzień korzystam z AI i narzędzi takich jak Claude Code i DeepSeek Harness. Rozwijam też ",
+        link: "własny warsztat pracy",
+        after: " z agentami: skille, hooki i integracje MCP.",
+      },
       "Szukam zespołu produktowego, najlepiej na dłużej, zdalnie lub hybrydowo (Wrocław), dostępny od 01.2027. Porozmawiajmy.",
-      "Stack: React, Next.js (SSR, SSG, ISR, CSR, RSC), TypeScript, Tailwind CSS, TanStack Query, Jest, Cypress / Playwright, Storybook, Contentful, Optimizely.",
     ],
     experienceLabel: "Przebieg kariery",
     educationLabel: "Wykształcenie",
@@ -123,11 +127,15 @@ const en: Dictionary = {
     title: "Portfolio",
     aboutLabel: "About",
     about: [
-      "Senior Frontend Developer with 14+ years of experience, 9+ of them with React. I have worked in companies of every size, from startups and software houses to large corporations, and I also freelanced. In recent years I have focused on e-commerce (nicotine industry, travel): SEO/CRO, Core Web Vitals, A/B tests in Optimizely and secure payment flows. Since 2019 at Xebia (formerly PGS Software).",
-      "I value a close-knit team more than any particular technology. People describe me as solid, calm, thorough and conciliatory, and as someone who explains things patiently. I help others grow through code reviews, onboarding and the internal React.js guild I moderate (15–30+ attendees). My favorite work is migrating legacy code to modern solutions, and the harder the case, the better. At Avra, I moved a platform view by view from jQuery spaghetti and sprite-based CSS to React SPA views. Most recently: 4,000+ redirects from Akamai to Contentful.",
-      "I use AI daily (Claude Code, GitHub Copilot) for implementation, tests, code review and documentation. I control agent-written code with project rules, hooks, tests and CI, but the last word is mine: I read the changes myself and click merge.",
+      "Senior Frontend Developer with 14+ years of experience, 9+ of them with React. I have worked in companies of every size, from startups and software houses to large corporations, and I also freelanced. In recent years I have worked mainly in e-commerce (vape, travel): SEO/CRO, Core Web Vitals and A/B tests in Optimizely. Since 2019 at Xebia (formerly PGS Software).",
+      "I value a close-knit team more than any particular technology. People describe me as solid, calm, thorough and conciliatory, and as someone who can explain difficult topics. I share knowledge: I have mentored and onboarded new people on projects, and today I moderate the internal React.js guild (15–30+ attendees). I have experience migrating legacy code to modern solutions.",
+      {
+        before:
+          "I use AI every day, with tools such as Claude Code and DeepSeek Harness. I also develop ",
+        link: "my own agent setup",
+        after: ": skills, hooks and MCP integrations.",
+      },
       "I am looking for a product team, ideally for the long term, remote or hybrid from Wrocław, available from 01.2027. Let's talk.",
-      "Stack: React, Next.js (SSR, SSG, ISR, CSR, RSC), TypeScript, Tailwind CSS, TanStack Query, Jest, Cypress / Playwright, Storybook, Contentful, Optimizely.",
     ],
     experienceLabel: "Career",
     educationLabel: "Education",
