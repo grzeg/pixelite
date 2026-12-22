@@ -8,6 +8,7 @@ import {
   getLanguages,
   getPersonalProjects,
 } from "@/content/career";
+import { siteConfig } from "@/config/site";
 import { getTimeline } from "@/content/timeline";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -47,9 +48,24 @@ export default async function PortfolioPage({ params }: { params: Promise<{ loca
           {dict.portfolio.aboutLabel}
         </h2>
         <div className="flex max-w-2xl flex-col gap-4">
-          {dict.portfolio.about.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+          {dict.portfolio.about.map((paragraph) =>
+            typeof paragraph === "string" ? (
+              <p key={paragraph}>{paragraph}</p>
+            ) : (
+              <p key={paragraph.link}>
+                {paragraph.before}
+                <a
+                  href={siteConfig.aiWorkbenchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm text-primary underline underline-offset-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {paragraph.link}
+                </a>
+                {paragraph.after}
+              </p>
+            ),
+          )}
         </div>
       </div>
 
