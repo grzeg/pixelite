@@ -203,8 +203,8 @@ importers:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       next-sanity:
-        specifier: ^13.5.1
-        version: 13.5.2(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(@noble/hashes@2.5.0)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(rolldown@1.5.0)(vite@8.4.3(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@5.9.3)(vitest@5.1.2))(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2)
+        specifier: ^13.6.1
+        version: 13.6.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(@noble/hashes@2.5.0)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(rolldown@1.5.0)(vite@8.4.3(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@5.9.3)(vitest@5.1.2))(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -1497,8 +1497,20 @@ packages:
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
 
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
+
   '@floating-ui/dom@1.8.0':
     resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
+
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
+
+  '@floating-ui/react-dom@2.1.10':
+    resolution: {integrity: sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
 
   '@floating-ui/react-dom@2.1.9':
     resolution: {integrity: sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==}
@@ -1508,6 +1520,9 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
   '@formatjs/ecma402-abstract@2.3.6':
     resolution: {integrity: sha512-HJnTFeRM2kVFVr5gr5kH1XP6K0JcJtE7Lzvtr3FS/so5f1kpsqqqxy5JF+FRaO6H2qmcMfAUIox7AJteieRtVw==}
@@ -2872,14 +2887,14 @@ packages:
       '@portabletext/editor': ^8.3.0
       react: ^19.2
 
-  '@portabletext/react@7.0.1':
-    resolution: {integrity: sha512-NMedRgByZMSbV6dA7tdM6Jom4J/AfV7xIXcZk3kQMs8bCq6faeY9GbjtgYIYsomdjXvNsVIVx3PXvVPpiUa7mA==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
+  '@portabletext/react@8.0.2':
+    resolution: {integrity: sha512-D825eu342QAQ379bzUXcSR1XGfwRtORsVZaAA86JCKLlShKjELUedzyd0r2B+FBsD4iJsJELKLwTQFglGdL+tw==}
+    engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19
 
-  '@portabletext/react@8.0.2':
-    resolution: {integrity: sha512-D825eu342QAQ379bzUXcSR1XGfwRtORsVZaAA86JCKLlShKjELUedzyd0r2B+FBsD4iJsJELKLwTQFglGdL+tw==}
+  '@portabletext/react@8.0.3':
+    resolution: {integrity: sha512-jbY0YJP32by9iDCCNBMkby4Kitr8NlMpltpGUZDHZyFGJBReGTr7Uthi9nufjKH/G/aXl2j0aa8yF9xxHODkig==}
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^19
@@ -2899,10 +2914,6 @@ packages:
   '@portabletext/to-html@6.0.0':
     resolution: {integrity: sha512-kMqr55pJDBsIyOHLeVccFMFfJxSdozS+A1TeYhiihIinSDhb6ibUxpQIpg0B1n54vZJJW8rDs+QayP3vQqLKUg==}
     engines: {node: '>=22.12'}
-
-  '@portabletext/toolkit@5.0.2':
-    resolution: {integrity: sha512-Njc1LE1PMJkTx/wEPqZ6sOWGgFgX2B47fxpOQ/Ia4ByhsZoA5Sq8dNvvV5F052j/xE8TbOLiBEjS848FkKADDQ==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
 
   '@portabletext/toolkit@6.1.1':
     resolution: {integrity: sha512-W04MbBkgcbRVNW3/01rs6hKbpwiDgKw8w1AGouVwG/If4gW6yrPMeYVQ0K5UfOnZztMJ3DQJQZ5CUWZ+GsuOCQ==}
@@ -3458,6 +3469,10 @@ packages:
     resolution: {integrity: sha512-gCnltbeB8BmXVLSr/6XHAA3tQmhJDMKXufOVRXYxAhIEv+5n9CtnxupjY5IzmdI+7v+G67TZV/8zCQhvaFlVww==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
+  '@sanity/comlink@4.1.2':
+    resolution: {integrity: sha512-Ci/zlZQBOLst/NQIV/AJGyjQCmlpd6Z0fvXyda+9Jz2xUeT1S7jRWH+4P5xIj/QKTc/L/UGWsYr5eOfuy2yPBg==}
+    engines: {node: '>=20.19 <22 || >=22.12'}
+
   '@sanity/descriptors@1.3.0':
     resolution: {integrity: sha512-S2KYYGRUVZy+FDjPp3meoyczbCjobSQvZcgNayo3oYlYS9Qz0E+6RezGxi/KOb6iF52Oir3LEXp9SVfIgEwNjg==}
     engines: {node: '>=18.0.0'}
@@ -3549,6 +3564,10 @@ packages:
     resolution: {integrity: sha512-XRsLYFNq6DhMm+Ddt+lWzV4nuARmteYAYHrrbKFzpOpt9hCBsLjWbvTELxohEzhIFNoxbVBaRcY6GDB1/ANRFw==}
     engines: {node: '>=20.19 <22 || >=22.12'}
 
+  '@sanity/presentation-comlink@2.2.6':
+    resolution: {integrity: sha512-fKRzVRKbd2cgEXZJf3aKPD0fP9M0ESMxg1iJgKqLSzRwz+JeGlwcO/tcsXkep4wP2S63yza/hzJjT9d9I4ihKw==}
+    engines: {node: '>=20.19 <22 || >=22.12'}
+
   '@sanity/preview-url-secret@4.1.5':
     resolution: {integrity: sha512-XDmLWn734GI0ssfegDjp24LwSKkPqwPkzwg9klApVfUFFWqfWt9o/WTN2+Vc940TV6fzD7hmVcWCwccMrPXGvQ==}
     engines: {node: '>=20.19 <22 || >=22.12'}
@@ -3616,6 +3635,14 @@ packages:
       react-dom: ^19.2
       styled-components: ^6.1 || ^7.0.0-0
 
+  '@sanity/ui@4.4.17':
+    resolution: {integrity: sha512-NwJoVRzlKVIitbrKfM+XMbcfo/1GVUgxhVIuoQA9VvMXo1pa5n0CAmyX06epB2mtbAg05AXlz9VtI8qSjWV0vA==}
+    engines: {node: '>=22.12'}
+    peerDependencies:
+      react: ^19.2
+      react-dom: ^19.2
+      styled-components: ^6.1 || ^7.0.0-0
+
   '@sanity/ui@5.0.0-alpha.30':
     resolution: {integrity: sha512-AQ5xZ3HXRuPLt1zhozGeg1Az/Q3gmU7fnNqsIKBOQHoVi5Jb3X9eAZ9eO/LhfyoMA99q/UspKtRbJd803M18jQ==}
     engines: {node: '>=20.19 <22 || >=22.12'}
@@ -3666,8 +3693,8 @@ packages:
       '@sanity/types':
         optional: true
 
-  '@sanity/visual-editing@6.2.1':
-    resolution: {integrity: sha512-5SKy0lGIPZZZrg+7SGWA2+XeEloKeegqWxmDaK74Iai+f5GBl2QFPULOYHZmcPvItlZy9vnYvwf9z6M969ozrg==}
+  '@sanity/visual-editing@6.3.0':
+    resolution: {integrity: sha512-3I+/FO32QfELu7KO2EdSDW9HGvB3wnWh09jj5nmP8PhlyEagEEuZiPmq9Rv0xb95xkas/J6Ie5G3Ief3YNZiQA==}
     engines: {node: '>=22.12'}
     peerDependencies:
       '@sanity/client': ^7.28.0 || ^8.11.0
@@ -6090,12 +6117,12 @@ packages:
     resolution: {integrity: sha512-JMwFUthicASg5BiUZCt+k/OwC8icvrSHrsTH0Ri5I0b/zK41nfYc13sjzRDkdTUvt9N1dy6u3v9jCftH4iWHpg==}
     engines: {node: '>=22.12'}
 
-  groq@6.28.2:
-    resolution: {integrity: sha512-7LTclzVCCL7BsnN4p5b0YuoXKrm8ACBHSNqMJ96jJ9Kd9ONjS/OB6XnNGCZ3p4hUNeRImbSpWhwMfll1pyfvhQ==}
-    engines: {node: '>=22.12'}
-
   groq@7.0.0:
     resolution: {integrity: sha512-xqYVaQTR9CpJUyI6Pt+cXC8D7Rck8Prxhm31bw74xreYtH0qV+FUKQuoJU6cRJ9anZ8qM807xk/kkNorCLf8ig==}
+    engines: {node: '>=22.21'}
+
+  groq@7.1.0:
+    resolution: {integrity: sha512-6A0/9rTCytITFIsig8Q7GmV8fXKwjcN7rYTP8A7jmC4n2YGn5DiErdxEwLmGIKcMGWjnzXvlWmHDI6eCzXuD2w==}
     engines: {node: '>=22.21'}
 
   gunzip-maybe@1.4.2:
@@ -7102,9 +7129,9 @@ packages:
     resolution: {integrity: sha512-kyhQjDqtI6i5blau5urEL5I3q0uJlowDrLiRwxv4o2gJ/6lnjsZFBLp+HLf8tWva6vyjEvaaUtcu1Tn3p8Y5fQ==}
     engines: {node: '>= 0.4.0'}
 
-  next-sanity@13.5.2:
-    resolution: {integrity: sha512-ok8Wj1/lpUdEZaVyMjNahhMD/FLrBLDGN/tSL3KlzamTn2aPip3Mn04BMs2dYg7rWbG+zf1M+znI1R20hVj/TA==}
-    engines: {node: '>=20.19 <22 || >=22.12'}
+  next-sanity@13.6.1:
+    resolution: {integrity: sha512-FPbp/5nBqQWP98w78l3Qh3PjLNeS5d7Eh3JZpIQP/4gNS7qETGhdXZzLqXKjpHRA30sEkZLrYtocF86+pIOn+g==}
+    engines: {node: '>=22.21'}
     peerDependencies:
       '@sanity/client': ^7.28.0 || ^8.11.0
       next: ^16.0.0-0
@@ -10577,10 +10604,25 @@ snapshots:
     dependencies:
       '@floating-ui/utils': 0.2.12
 
+  '@floating-ui/core@1.8.1':
+    dependencies:
+      '@floating-ui/utils': 0.2.13
+
   '@floating-ui/dom@1.8.0':
     dependencies:
       '@floating-ui/core': 1.8.0
       '@floating-ui/utils': 0.2.12
+
+  '@floating-ui/dom@1.8.1':
+    dependencies:
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/react-dom@2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@floating-ui/dom': 1.8.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/react-dom@2.1.9(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -10589,6 +10631,8 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@floating-ui/utils@0.2.13': {}
 
   '@formatjs/ecma402-abstract@2.3.6':
     dependencies:
@@ -11691,13 +11735,13 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@portabletext/react@7.0.1(react@19.3.1)':
+  '@portabletext/react@8.0.2(react@19.3.1)':
     dependencies:
-      '@portabletext/toolkit': 5.0.2
+      '@portabletext/toolkit': 6.1.1
       '@portabletext/types': 4.0.3
       react: 19.3.1
 
-  '@portabletext/react@8.0.2(react@19.3.1)':
+  '@portabletext/react@8.0.3(react@19.3.1)':
     dependencies:
       '@portabletext/toolkit': 6.1.1
       '@portabletext/types': 4.0.3
@@ -11721,10 +11765,6 @@ snapshots:
   '@portabletext/to-html@6.0.0':
     dependencies:
       '@portabletext/toolkit': 6.1.1
-      '@portabletext/types': 4.0.3
-
-  '@portabletext/toolkit@5.0.2':
-    dependencies:
       '@portabletext/types': 4.0.3
 
   '@portabletext/toolkit@6.1.1':
@@ -12298,6 +12338,12 @@ snapshots:
       uuid: 14.0.3
       xstate: 5.33.5
 
+  '@sanity/comlink@4.1.2':
+    dependencies:
+      rxjs: 7.8.2
+      uuid: 14.0.3
+      xstate: 5.33.5
+
   '@sanity/descriptors@1.3.0':
     dependencies:
       sha256-uint8array: 0.10.7
@@ -12434,6 +12480,16 @@ snapshots:
       xstate: 5.33.5
     transitivePeerDependencies:
       - '@sanity/types'
+
+  '@sanity/presentation-comlink@2.2.6(@sanity/types@6.28.2(@types/react@19.3.4)(vitest@5.1.2))(vitest@5.1.2)':
+    dependencies:
+      '@sanity/client': 8.18.0(vitest@5.1.2)
+      '@sanity/comlink': 4.1.2
+      '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0(vitest@5.1.2))(@sanity/types@6.28.2(@types/react@19.3.4)(vitest@5.1.2))
+      xstate: 5.33.5
+    transitivePeerDependencies:
+      - '@sanity/types'
+      - vitest
 
   '@sanity/preview-url-secret@4.1.5(@sanity/client@8.18.0(vitest@5.1.2))':
     dependencies:
@@ -12617,6 +12673,23 @@ snapshots:
     transitivePeerDependencies:
       - remix
 
+  '@sanity/ui@4.4.17(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))':
+    dependencies:
+      '@floating-ui/react-dom': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@sanity/color': 3.0.9
+      '@sanity/icons': 5.4.1(react@19.3.1)
+      clsx: 2.1.1
+      csstype: 3.2.3
+      motion: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-is: 19.3.1
+      react-refractor: 4.0.0(react@19.3.1)
+      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      use-effect-event: 2.0.4(react@19.3.1)
+    transitivePeerDependencies:
+      - remix
+
   '@sanity/ui@5.0.0-alpha.30(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@sanity-labs/design-tokens': 0.0.2-alpha.12
@@ -12737,15 +12810,15 @@ snapshots:
     optionalDependencies:
       '@sanity/types': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
 
-  '@sanity/visual-editing@6.2.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2)':
+  '@sanity/visual-editing@6.3.0(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2)':
     dependencies:
-      '@sanity/comlink': 4.0.3
+      '@sanity/comlink': 4.1.2
       '@sanity/icons': 5.4.1(react@19.3.1)
       '@sanity/mutate': 0.18.4(vitest@5.1.2)(xstate@5.33.5)
-      '@sanity/presentation-comlink': 2.2.3(@sanity/types@6.28.2(@types/react@19.3.4)(vitest@5.1.2))
+      '@sanity/presentation-comlink': 2.2.6(@sanity/types@6.28.2(@types/react@19.3.4)(vitest@5.1.2))(vitest@5.1.2)
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0(vitest@5.1.2))
       '@sanity/types': 6.28.2(@types/react@19.3.4)(vitest@5.1.2)
-      '@sanity/ui': 4.4.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      '@sanity/ui': 4.4.17(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       '@sanity/visual-editing-csm': 3.0.19(@sanity/client@8.18.0(vitest@5.1.2))(@sanity/types@6.28.2(@types/react@19.3.4)(vitest@5.1.2))(typescript@5.9.3)
       '@sanity/visual-editing-types': 2.1.1(@sanity/client@8.18.0(vitest@5.1.2))(@sanity/types@6.28.2(@types/react@19.3.4)(vitest@5.1.2))
       '@vercel/stega': 1.1.0
@@ -15575,9 +15648,9 @@ snapshots:
     dependencies:
       obug: 2.2.1
 
-  groq@6.28.2: {}
-
   groq@7.0.0: {}
+
+  groq@7.1.0: {}
 
   gunzip-maybe@1.4.2:
     dependencies:
@@ -16499,16 +16572,16 @@ snapshots:
 
   netmask@2.1.3: {}
 
-  next-sanity@13.5.2(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(@noble/hashes@2.5.0)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(rolldown@1.5.0)(vite@8.4.3(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@5.9.3)(vitest@5.1.2))(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2):
+  next-sanity@13.6.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sanity@6.28.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(@noble/hashes@2.5.0)(@rolldown/plugin-babel@0.3.2(@babel/core@7.29.19(supports-color@8.1.1))(@babel/runtime@8.1.7)(rolldown@1.5.0)(vite@8.4.3(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(bare-buffer@3.7.4)(esbuild@0.28.2)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.0)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@8.1.1)(typescript@5.9.3)(vitest@5.1.2))(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2):
     dependencies:
-      '@portabletext/react': 7.0.1(react@19.3.1)
+      '@portabletext/react': 8.0.3(react@19.3.1)
       '@sanity/client': 8.18.0(vitest@5.1.2)
       '@sanity/generate-help-url': 4.0.0
       '@sanity/image-url': 2.2.0
       '@sanity/preview-url-secret': 4.1.5(@sanity/client@8.18.0(vitest@5.1.2))
-      '@sanity/visual-editing': 6.2.1(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2)
+      '@sanity/visual-editing': 6.3.0(@sanity/client@8.18.0(vitest@5.1.2))(@types/react@19.3.4)(next@16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@5.9.3)(vitest@5.1.2)
       '@sanity/webhook': 4.0.4
-      groq: 6.28.2
+      groq: 7.1.0
       history: 5.3.0
       next: 16.5.1(@babel/core@7.29.19(supports-color@8.1.1))(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
