@@ -82,6 +82,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Pracuję z Claude Code i GitHub Copilot w pełnym wymiarze godzin: nie tylko przy kodzie, ale też przy dokumentacji, code review, planowaniu funkcjonalności i rekonesansie technologii i architektury (np. przy migracji z Akamai). Daję agentom kontekst (AGENTS.md i CLAUDE.md z zasadami projektu, ograniczenia, granice komponentów). Nie zlecam AI mergowania: zmiany przeglądam sam, przed mergem deleguję przegląd agentowi-reviewerowi i akceptuję je krok po kroku, sprawdzając testami i code review.",
             "Planuję sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzam standardy kodowania w zespole i dokumentuję je w Confluence.",
             "Wspieram nowych członków zespołu w onboardingu (ostatnio wdrażałem do zespołu nowego programistę).",
+            "Wdrażam UI na podstawie projektów w Figmie (Developer Mode) i uzgadniam je z grafikiem.",
           ],
           tags: [
             "Next.js",
@@ -108,6 +109,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Cypress",
             "GitHub Copilot",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -120,6 +122,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Pair programming w pełnym wymiarze z drugim Senior Frontend Developerem przy budowie systemu dla dużego europejskiego operatora turystycznego: każdą funkcjonalność znały dwie osoby.",
             "Interfejs budowaliśmy na komponentach shadcn/ui (Radix UI), które zapewniają część wsparcia dla dostępności (obsługa klawiatury, ARIA).",
             "W pełnym wymiarze godzin pracowałem z Claude Code i GitHub Copilot: nie tylko przy kodzie, ale też przy dokumentacji, code review i planowaniu nowych funkcjonalności.",
+            "Wdrażałem UI na podstawie projektów w Figmie (Developer Mode) i uzgadniałem je z grafikiem.",
           ],
           tags: [
             "Next.js",
@@ -142,6 +145,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "GitHub Copilot",
             "Claude Code",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -151,6 +155,7 @@ const career: Record<Locale, CareerEntry[]> = {
           bullets: [
             "Tworzyłem nowe funkcjonalności oraz rozbudowywałem i utrzymywałem aplikację w Next.js na rynek brytyjski, m.in. formularz zakupowy (checkout) do kroku płatności.",
             "Zamknąłem wszystkie alerty bezpieczeństwa GitHub Dependabot o poziomie critical i high oraz większość pozostałych w ok. 50 repozytoriach klienta, także we wspólnych bibliotekach frontendowych (aktualizacje zależności, overrides, npm audit).",
+            "Wdrażałem UI na podstawie projektów w Figmie (Developer Mode) i uzgadniałem je z grafikiem.",
           ],
           tags: [
             "Next.js",
@@ -168,6 +173,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Testing Library",
             "Cypress",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -177,6 +183,7 @@ const career: Record<Locale, CareerEntry[]> = {
           bullets: [
             "Tworzyłem funkcjonalności w architekturze mikrofrontendów (Webpack Module Federation) i migrowałem funkcjonalności ze starego monolitu do niezależnie wdrażanych mikrofrontendów.",
             "Rozbudowywałem wspólną bibliotekę komponentów (design system) w Storybooku i uczestniczyłem w sesjach planowania architektury.",
+            "Wdrażałem UI na podstawie projektów w Figmie (Developer Mode) i uzgadniałem je z grafikiem.",
           ],
           tags: [
             "React",
@@ -189,6 +196,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Cypress",
             "React Router",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -357,6 +365,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Work with Claude Code and GitHub Copilot full time: not only on code but also on documentation, code review, feature planning and technology and architecture reconnaissance (e.g. for the Akamai migration). Give agents context (AGENTS.md and CLAUDE.md with project rules, constraints, component boundaries). I don't let AI merge: I review changes myself, delegate a review to a reviewer agent before merging and accept changes step by step, checking with tests and code review.",
             "Plan sprints together with the client's Product Owner; introduce coding standards in the team and document them in Confluence.",
             "Support new team members in onboarding (most recently onboarded a new developer).",
+            "Implement UI from Figma designs (Developer Mode) and agree the designs with the graphic designer.",
           ],
           tags: [
             "Next.js",
@@ -383,6 +392,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Cypress",
             "GitHub Copilot",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -395,6 +405,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Pair-programmed full time with another Senior Frontend Developer on a system for a large European travel operator: every feature was known to two people.",
             "Built the UI on shadcn/ui components (Radix UI), which provide part of the accessibility support (keyboard support, ARIA).",
             "Worked full time with Claude Code and GitHub Copilot: not only on code but also on documentation, code review and planning new features.",
+            "Implemented UI from Figma designs (Developer Mode) and agreed the designs with the graphic designer.",
           ],
           tags: [
             "Next.js",
@@ -417,6 +428,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "GitHub Copilot",
             "Claude Code",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -426,6 +438,7 @@ const career: Record<Locale, CareerEntry[]> = {
           bullets: [
             "Built new features and extended and maintained a Next.js application for the UK market, including checkout up to the payment step.",
             "Closed all critical and high GitHub Dependabot alerts and most of the lower-severity ones across ~50 client repositories, including shared frontend libraries, through dependency upgrades, overrides and npm audit.",
+            "Implemented UI from Figma designs (Developer Mode) and agreed the designs with the graphic designer.",
           ],
           tags: [
             "Next.js",
@@ -443,6 +456,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Testing Library",
             "Cypress",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
@@ -452,6 +466,7 @@ const career: Record<Locale, CareerEntry[]> = {
           bullets: [
             "Built features in a microfrontend architecture (Webpack Module Federation) and migrated features from a legacy monolith to independently deployed microfrontends.",
             "Extended the shared component library (design system) in Storybook and took part in architecture planning sessions.",
+            "Implemented UI from Figma designs (Developer Mode) and agreed the designs with the graphic designer.",
           ],
           tags: [
             "React",
@@ -464,6 +479,7 @@ const career: Record<Locale, CareerEntry[]> = {
             "Cypress",
             "React Router",
             "Azure DevOps",
+            "Figma",
           ],
         },
         {
