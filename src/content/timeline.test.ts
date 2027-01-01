@@ -34,6 +34,6 @@ describe("getTimeline", () => {
 
   it("spans the stage from its oldest start year to its newest end", () => {
     const [senior] = getTimeline("en");
-    expect(senior.period).toMatch(/^\d{4} – present$/);
+    expect(senior.period).toMatch(/^\d{4} – 2026$/);
   });
 });
