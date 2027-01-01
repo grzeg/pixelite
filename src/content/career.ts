@@ -780,6 +780,11 @@ const certifications: Record<Locale, Certification[]> = {
   ],
 };
 
+/** The employer of the newest role that is still open; undefined once every role has ended. */
+export function currentEmployer(entries: CareerEntry[]): string | undefined {
+  return entries.find((entry) => /(present|obecnie)$/.test(entry.period))?.company;
+}
+
 export function getCareer(locale: Locale): CareerEntry[] {
   return career[locale];
 }
