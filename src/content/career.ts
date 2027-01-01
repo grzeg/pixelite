@@ -67,22 +67,22 @@ const career: Record<Locale, CareerEntry[]> = {
   pl: [
     {
       company: "Xebia (dawniej PGS Software)",
-      period: "01.2019 – obecnie",
+      period: "01.2019 – 12.2026",
       projects: [
         {
           role: "Senior Frontend Developer",
           name: "e-commerce (branża nikotynowa), Next.js",
-          period: "03.2026 – obecnie",
+          period: "03.2026 – 12.2026",
           bullets: [
-            "Odpowiadam za kod oraz decyzje techniczne w obszarze funkcjonalności SEO i CRO. Współpracuję z klientem i specjalistami SEO/CRO.",
+            "Odpowiadałem za kod oraz decyzje techniczne w obszarze funkcjonalności SEO i CRO. Współpracowałem z klientem i specjalistami SEO/CRO.",
             "Przeprowadziłem migrację ponad 4000 przekierowań z Akamai do Contentful, rynek po rynku (od najmniejszego do największego): ruch z wyszukiwarki utrzymany, bez błędów 404. Napisałem skrypty w Node.js (migracja, raport dla PM-a, weryfikacja wyniku); skrypt migracji usuwał też nieużywane i zduplikowane wpisy. Claude Code pomógł mi go przygotować oraz zrozumieć komponent Redirect i architekturę przekierowań w systemie.",
-            "Wdrażam monitoring (Datadog), testy A/B i feature flags (Optimizely) oraz śledzenie zachowań użytkowników (Hotjar); przeprowadzam audyty Core Web Vitals i dostępności w Lighthouse.",
-            "Diagnozuję i naprawiam błędy z produkcji, korzystając z Datadog.",
-            "Prowadzę code review, także dla osób spoza zespołu; przy bardzo dużych lub generowanych przez AI pull requestach wspieram się Claude Code.",
-            "Pracuję z Claude Code i GitHub Copilot w pełnym wymiarze godzin: nie tylko przy kodzie, ale też przy dokumentacji, code review, planowaniu funkcjonalności i rekonesansie technologii i architektury (np. przy migracji z Akamai). Daję agentom kontekst (AGENTS.md i CLAUDE.md z zasadami projektu, ograniczenia, granice komponentów). Nie zlecam AI mergowania: zmiany przeglądam sam, przed mergem deleguję przegląd agentowi-reviewerowi i akceptuję je krok po kroku, sprawdzając testami i code review.",
-            "Planuję sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzam standardy kodowania w zespole i dokumentuję je w Confluence.",
-            "Wspieram nowych członków zespołu w onboardingu (ostatnio wdrażałem do zespołu nowego programistę).",
-            "Wdrażam UI na podstawie projektów w Figmie (Developer Mode) i uzgadniam je z grafikiem.",
+            "Wdrażałem monitoring (Datadog), testy A/B i feature flags (Optimizely) oraz śledzenie zachowań użytkowników (Hotjar); przeprowadzałem audyty Core Web Vitals i dostępności w Lighthouse.",
+            "Diagnozowałem i naprawiałem błędy z produkcji, korzystając z Datadog.",
+            "Prowadziłem code review, także dla osób spoza zespołu; przy bardzo dużych lub generowanych przez AI pull requestach wspierałem się Claude Code.",
+            "Pracowałem z Claude Code i GitHub Copilot w pełnym wymiarze godzin: nie tylko przy kodzie, ale też przy dokumentacji, code review, planowaniu funkcjonalności i rekonesansie technologii i architektury (np. przy migracji z Akamai). Dawałem agentom kontekst (AGENTS.md i CLAUDE.md z zasadami projektu, ograniczenia, granice komponentów). Nie zlecałem AI mergowania: zmiany przeglądałem sam, przed mergem delegowałem przegląd agentowi-reviewerowi i akceptowałem je krok po kroku, sprawdzając testami i code review.",
+            "Planowałem sprinty wspólnie z Product Ownerem po stronie klienta; wprowadzałem standardy kodowania w zespole i dokumentowałem je w Confluence.",
+            "Wspierałem nowych członków zespołu w onboardingu (ostatnio wdrażałem do zespołu nowego programistę).",
+            "Wdrażałem UI na podstawie projektów w Figmie (Developer Mode) i uzgadniałem je z grafikiem.",
           ],
           tags: [
             "Next.js",
@@ -233,7 +233,7 @@ const career: Record<Locale, CareerEntry[]> = {
       initiatives: [
         {
           title: "Gildia React.js (opiekun i moderator)",
-          period: "09.2025 – obecnie",
+          period: "09.2025 – 12.2026",
           bullets: [
             "Opiekun i moderator wewnętrznej gildii React.js (15–30+ uczestników z różnych projektów).",
             "Wystąpienia: „React Compiler – koniec useMemo, useCallback i memo?”, „PostHog – narzędzie do wszystkiego, ale czy na pewno?”, „shadcn/ui – useCopyAndPaste()”.",
@@ -350,22 +350,22 @@ const career: Record<Locale, CareerEntry[]> = {
   en: [
     {
       company: "Xebia (formerly PGS Software)",
-      period: "01.2019 – present",
+      period: "01.2019 – 12.2026",
       projects: [
         {
           role: "Senior Frontend Developer",
           name: "e-commerce (nicotine industry), Next.js",
-          period: "03.2026 – present",
+          period: "03.2026 – 12.2026",
           bullets: [
-            "Own the codebase and technical decisions for SEO and CRO features; collaborate with the client and SEO/CRO specialists.",
+            "Owned the codebase and technical decisions for SEO and CRO features; collaborated with the client and SEO/CRO specialists.",
             "Migrated over 4,000 redirects from Akamai to Contentful, market by market (smallest to largest): search traffic held, no 404s. Wrote Node.js scripts (migration, report for the PM, result verification); the migration script also removed unused and duplicate entries. Claude Code helped me prepare it and understand the Redirect component and the redirect architecture of the system.",
-            "Implement monitoring (Datadog), A/B tests and feature flags (Optimizely) and user behavior tracking (Hotjar); run Core Web Vitals and accessibility audits in Lighthouse.",
-            "Diagnose and fix production issues using Datadog.",
-            "Conduct code reviews, including for people outside the team; for very large or AI-generated pull requests use Claude Code for support.",
-            "Work with Claude Code and GitHub Copilot full time: not only on code but also on documentation, code review, feature planning and technology and architecture reconnaissance (e.g. for the Akamai migration). Give agents context (AGENTS.md and CLAUDE.md with project rules, constraints, component boundaries). I don't let AI merge: I review changes myself, delegate a review to a reviewer agent before merging and accept changes step by step, checking with tests and code review.",
-            "Plan sprints together with the client's Product Owner; introduce coding standards in the team and document them in Confluence.",
-            "Support new team members in onboarding (most recently onboarded a new developer).",
-            "Implement UI from Figma designs (Developer Mode) and agree the designs with the graphic designer.",
+            "Implemented monitoring (Datadog), A/B tests and feature flags (Optimizely) and user behavior tracking (Hotjar); ran Core Web Vitals and accessibility audits in Lighthouse.",
+            "Diagnosed and fixed production issues using Datadog.",
+            "Conducted code reviews, including for people outside the team; for very large or AI-generated pull requests used Claude Code for support.",
+            "Worked with Claude Code and GitHub Copilot full time: not only on code but also on documentation, code review, feature planning and technology and architecture reconnaissance (e.g. for the Akamai migration). Gave agents context (AGENTS.md and CLAUDE.md with project rules, constraints, component boundaries). I didn't let AI merge: I reviewed changes myself, delegated a review to a reviewer agent before merging and accepted changes step by step, checking with tests and code review.",
+            "Planned sprints together with the client's Product Owner; introduced coding standards in the team and documented them in Confluence.",
+            "Supported new team members in onboarding (most recently onboarded a new developer).",
+            "Implemented UI from Figma designs (Developer Mode) and agreed the designs with the graphic designer.",
           ],
           tags: [
             "Next.js",
@@ -516,7 +516,7 @@ const career: Record<Locale, CareerEntry[]> = {
       initiatives: [
         {
           title: "React.js guild (lead and moderator)",
-          period: "09.2025 – present",
+          period: "09.2025 – 12.2026",
           bullets: [
             "Lead and moderator of the internal React.js guild (15–30+ attendees from various projects).",
             "Talks: “React Compiler – the end of useMemo, useCallback and memo?”, “PostHog – a tool for everything, but is it really?”, “shadcn/ui – useCopyAndPaste()”.",
@@ -779,6 +779,11 @@ const certifications: Record<Locale, Certification[]> = {
     },
   ],
 };
+
+/** The employer of the newest role that is still open; undefined once every role has ended. */
+export function currentEmployer(entries: CareerEntry[]): string | undefined {
+  return entries.find((entry) => /(present|obecnie)$/.test(entry.period))?.company;
+}
 
 export function getCareer(locale: Locale): CareerEntry[] {
   return career[locale];

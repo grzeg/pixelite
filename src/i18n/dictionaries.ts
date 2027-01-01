@@ -60,15 +60,15 @@ const pl: Dictionary = {
     title: "Portfolio",
     aboutLabel: "O mnie",
     about: [
-      "Senior Frontend Developer z ponad 14-letnim stażem, z czego ponad 9 lat w React. Pracowałem w firmach różnej wielkości: od startupów i software house'ów po korporacje, miałem też epizod z freelancingiem. W ostatnich latach pracowałem głównie z branżą e-commerce (vape, turystyka): SEO/CRO, Core Web Vitals i testy A/B w Optimizely. Od 2019 w Xebii (dawniej PGS Software).",
-      "Cenię pracę w zgranym zespole bardziej niż same technologie. Mam opinię solidnego, spokojnego, dokładnego i koncyliacyjnego developera, który potrafi wyjaśniać trudne tematy. Dzielę się wiedzą: zajmowałem się mentoringiem i wdrażaniem nowych osób w projektach, a dziś moderuję wewnętrzną gildię React.js (15–30+ uczestników). Mam doświadczenie w migracjach legacy code do nowoczesnych rozwiązań.",
+      "Senior Frontend Developer z ponad 14-letnim stażem, z czego ponad 9 lat w React. Pracowałem w firmach różnej wielkości: od startupów i software house'ów po korporacje, miałem też epizod z freelancingiem. W ostatnich latach pracowałem głównie z branżą e-commerce (vape, turystyka): SEO/CRO, Core Web Vitals i testy A/B w Optimizely. W latach 2019–2026 w Xebii (dawniej PGS Software).",
+      "Cenię pracę w zgranym zespole bardziej niż same technologie. Mam opinię solidnego, spokojnego, dokładnego i koncyliacyjnego developera, który potrafi wyjaśniać trudne tematy. Dzielę się wiedzą: zajmowałem się mentoringiem i wdrażaniem nowych osób w projektach, a w Xebii moderowałem wewnętrzną gildię React.js (15–30+ uczestników). Mam doświadczenie w migracjach legacy code do nowoczesnych rozwiązań.",
       {
         before:
           "Na co dzień korzystam z AI i narzędzi takich jak Claude Code i DeepSeek Harness. Rozwijam też ",
         link: "własny warsztat pracy",
         after: " z agentami: skille, hooki i integracje MCP.",
       },
-      "Szukam zespołu produktowego, najlepiej na dłużej, zdalnie lub hybrydowo (Wrocław), dostępny od 01.2027. Porozmawiajmy.",
+      "Szukam zespołu produktowego, najlepiej na dłużej, zdalnie lub hybrydowo (Wrocław), dostępny od zaraz. Porozmawiajmy.",
     ],
     experienceLabel: "Przebieg kariery",
     educationLabel: "Wykształcenie",
@@ -93,7 +93,7 @@ const pl: Dictionary = {
     location: "Wrocław, Polska · CET",
     responseTime: "Zwykle odpowiadam w ciągu 24–48h.",
     openTo:
-      "Szukam zespołu produktowego, z którym zwiążę się na dłużej. Praca zdalna lub hybrydowa (Wrocław), B2B lub umowa o pracę. Dostępny od stycznia 2027 (do negocjacji).",
+      "Szukam zespołu produktowego, z którym zwiążę się na dłużej. Praca zdalna lub hybrydowa (Wrocław), B2B lub umowa o pracę. Dostępny od zaraz.",
     emailButton: "Napisz e-mail",
   },
   meta: {
@@ -127,15 +127,15 @@ const en: Dictionary = {
     title: "Portfolio",
     aboutLabel: "About",
     about: [
-      "Senior Frontend Developer with 14+ years of experience, 9+ of them with React. I have worked in companies of every size, from startups and software houses to large corporations, and I also freelanced. In recent years I have worked mainly in e-commerce (vape, travel): SEO/CRO, Core Web Vitals and A/B tests in Optimizely. Since 2019 at Xebia (formerly PGS Software).",
-      "I value a close-knit team more than any particular technology. People describe me as solid, calm, thorough and conciliatory, and as someone who can explain difficult topics. I share knowledge: I have mentored and onboarded new people on projects, and today I moderate the internal React.js guild (15–30+ attendees). I have experience migrating legacy code to modern solutions.",
+      "Senior Frontend Developer with 14+ years of experience, 9+ of them with React. I have worked in companies of every size, from startups and software houses to large corporations, and I also freelanced. In recent years I have worked mainly in e-commerce (vape, travel): SEO/CRO, Core Web Vitals and A/B tests in Optimizely. From 2019 to 2026 at Xebia (formerly PGS Software).",
+      "I value a close-knit team more than any particular technology. People describe me as solid, calm, thorough and conciliatory, and as someone who can explain difficult topics. I share knowledge: I have mentored and onboarded new people on projects, and at Xebia I moderated the internal React.js guild (15–30+ attendees). I have experience migrating legacy code to modern solutions.",
       {
         before:
           "I use AI every day, with tools such as Claude Code and DeepSeek Harness. I also develop ",
         link: "my own agent setup",
         after: ": skills, hooks and MCP integrations.",
       },
-      "I am looking for a product team, ideally for the long term, remote or hybrid from Wrocław, available from 01.2027. Let's talk.",
+      "I am looking for a product team, ideally for the long term, remote or hybrid from Wrocław, available immediately. Let's talk.",
     ],
     experienceLabel: "Career",
     educationLabel: "Education",
@@ -160,7 +160,7 @@ const en: Dictionary = {
     location: "Wrocław, Poland · CET",
     responseTime: "I usually reply within 24–48 hours.",
     openTo:
-      "Looking for a product team I can commit to for the long term. Remote or hybrid (Wrocław), B2B contract or employment contract. Available from January 2027 (negotiable).",
+      "Looking for a product team I can commit to for the long term. Remote or hybrid (Wrocław), B2B contract or employment contract. Available immediately.",
     emailButton: "Send email",
   },
   meta: {

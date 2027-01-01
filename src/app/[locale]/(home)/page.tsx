@@ -8,7 +8,7 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ParticleField } from "@/components/particle-field";
 import { siteConfig } from "@/config/site";
-import { getCareer } from "@/content/career";
+import { currentEmployer, getCareer } from "@/content/career";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
@@ -18,7 +18,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     notFound();
   }
   const dict = getDictionary(locale);
-  const currentRole = getCareer(locale)[0];
+  // No employer in the structured data once the newest role has ended.
+  const employer = currentEmployer(getCareer(locale));
 
   const navItems = [
     { href: `/${locale}/portfolio`, label: dict.nav.portfolio },
@@ -34,10 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     jobTitle: dict.home.tagline,
     url: `${siteConfig.url}/${locale}`,
     sameAs: [siteConfig.linkedinUrl, siteConfig.githubUrl],
-    worksFor: {
-      "@type": "Organization",
-      name: currentRole.company,
-    },
+    ...(employer && { worksFor: { "@type": "Organization", name: employer } }),
   };
 
   return (
